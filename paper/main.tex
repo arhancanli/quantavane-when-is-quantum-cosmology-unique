@@ -1,0 +1,709 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\Cc}{C_c^\infty}\newcommand{\Th}{\Theta}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}\newcommand{\Op}{\operatorname{Op}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\Ric}{\operatorname{Ric}}\newcommand{\spn}{\operatorname{span}}\newcommand{\dv}{\operatorname{div}}
+\newcommand{\Oph}{\Op_\hbar}\newcommand{\st}{\vartheta}\newcommand{\Lf}{\mathcal L}\newcommand{\Ac}{\mathcal A}
+\newcommand{\uh}{\hat u}\newcommand{\xh}{\hat x}\newcommand{\ein}{e_{\rm in}}\newcommand{\eout}{e_{\rm out}}
+\newcommand{\hh}{\mathfrak h}\newcommand{\gl}{\mathfrak g}\newcommand{\mm}{\mathfrak m}\newcommand{\kk}{\mathfrak k}
+\emergencystretch=1.8em
+\title{\vspace{-14mm}Static shapes decide when a homogeneous\\ quantum universe has one evolution}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+With a massless scalar field as clock, the quantum constraint of a homogeneous universe is $-\partial_\varphi^2\Psi=\Theta\Psi$, where $\Theta=p^2-|q|^2-e^{ka}W(y)$ is a wave operator in the logarithm $a$ of the volume and the shape $y$ of space. If $\Theta$ has exactly one self-adjoint extension, the equation alone fixes the evolution. We show that static shapes, the critical points of $W$, decide. If there is none at a level $W\ge0$, uniformly, there is one extension, and every classical universe recollapses. If $W$ has a well at a positive level, the deficiency indices are infinite. Unstable static shapes do no harm: a wave packet cannot stay there. So, again under uniform bounds, if the static shapes at levels $W\ge0$ are nondegenerate and at positive levels, there is one extension exactly if almost every classical universe exists for all clock times. For all finite sums of exponentials this is a conjecture. We decide $W=\sum c_ie^{w_iy}-\kappa$, $c_i>0$, except for one borderline case on the light cone, and products of spheres, hyperbolic spaces and tori in all dimensions: one extension if and only if there is a sphere factor or space is flat. Compact spaces $G/H$ whose isotropy group fixes no direction have one extension, with all invariant metrics and finitely many nonlinear waves. All models have finitely many variables, one clock and one ordering.
+\end{abstract}
+
+\section{Results, meaning and limits}
+\subsection{The question, and what is open}
+A homogeneous universe is described by the logarithm $a$ of its volume and by the shape $y$ of space. With $p=-i\partial_a$ and $|q|^2=-\Delta_y$ its quantum constraint has the form
+\begin{equation}\label{wdw}
+-\frac{\partial^2\Psi}{\partial\varphi^2}=\Th\Psi,\quad \Th=p^2-|q|^2-U(a,y),\quad U=e^{ka}W(y)+\sum_je^{k_ja}W_j(y),\ \ 0\le k_j<k,\ W_j\ge0 .
+\end{equation}
+Here $W$ is minus the scalar curvature of space at unit volume, plus the gradient energy of matter; both have the same power $e^{ka}$. The $W_j$ stand for fluxes and ordinary matter. We ask when $\Th$, defined on smooth functions of compact support, has \emph{exactly one self-adjoint extension}. Then (\ref{wdw}) contains the whole evolution. Otherwise a boundary condition must be added, for example at infinite volume.
+
+\smallskip\noindent\textbf{Clock, models, ordering.} The clock is a massless scalar field $\varphi$ that does not enter $U$. Its momentum $p_\varphi$ is conserved, and for the lapse proportional to $\sqrt g$ the field $\varphi$ is, up to the factor $2p_\varphi$, the parameter of the classical motion. ``Clock time'' always refers to this parameter. A \emph{classical universe} is an orbit of the Hamiltonian $H=p^2-|q|^2-U$ with $H=p_\varphi^2\ge0$, and ``almost every'' refers to the volume in phase space (Liouville measure on $\{H\ge0\}$). Another clock can give another answer: with a perfect fluid $p=w\rho$, $w<1$, as clock the indices are infinite for all diagonal Bianchi models of class A and the usual orderings \cite{C1}. The models have finitely many variables; nothing is proved about the full theory. The ordering is the Laplace--Beltrami ordering for the lapse just named. There is no cosmological constant. One extension does not mean that a singularity is absent.
+
+\smallskip\noindent\textbf{Proved and open.} Theorems \ref{T1}--\ref{T3} give one sharp answer (Corollary \ref{C4}): one extension exactly if almost every classical universe exists for all clock times. This is proved for potentials with the uniform bounds (\ref{H}) whose static shapes at levels $\ge0$ are finitely many, nondegenerate and at positive levels, and which do not become static at infinity. For all finite sums of exponentials it is Conjecture \ref{conj} and not a theorem. For the sums of exponentials in Theorem \ref{T5} one borderline case stays open: $\inf W_1=\kappa$ and $D=k$, where the walls touch the light cone.
+
+\subsection{Static shapes}
+Let $M$ be $\R^n$ or, more generally, a complete Riemannian manifold of bounded geometry, $y\in M$, and $\Th$ as in (\ref{wdw}) on $\Cc(\R\times M)$ in $L^2(da\,d\mu_M)$. The case that $M$ is a point is allowed. We assume $W=W_1-T$ with smooth $W_1\ge0$, $T>0$ and constants $C_j,c_0>0$, $\gamma<1$ such that for all $j\ge0$
+\begin{equation}\label{H}
+\begin{gathered}
+w:=W_1+T\ge c_0,\qquad|\nabla^jT|\le C_jT,\quad|\nabla^jW_1|\le C_jw,\quad|\nabla^jW_i|\le C_jW_i ,\\ |\nabla T|\le\gamma\,k\,T .
+\end{gathered}
+\end{equation}
+Here $W_1$ is the nonnegative function in $W=W_1-T$, and the last condition of the first line is for the other terms $W_i$ of $U$, those with $k_i<k$. The last line says that the negative walls are timelike. A critical point $y_0$ of $W$ is a \emph{static shape}. If $W(y_0)>0$ and $U=e^{ka}W$, there is a classical universe that keeps the shape $y_0$, expands for ever and reaches infinite volume at a finite value of the clock.
+
+\begin{theorem}\label{T1}
+Assume {\rm(\ref{H})}, and let there be $\varepsilon>0$ with
+\begin{equation}\label{G}
+|\nabla W|\ge\varepsilon\,w\qquad\text{at every point where }W\ge-\varepsilon\,w .
+\end{equation}
+Then $\Th$ has exactly one self-adjoint extension. Every classical universe exists for all clock times, and if $p_\varphi\ne0$ it recollapses: its volume tends to zero, after at most one maximum.
+\end{theorem}
+
+\begin{theorem}\label{T2}
+Let $M$ be any Riemannian manifold of dimension $n\ge1$, $W$ smooth, and $O\subset M$ open with compact closure and
+$0<\inf_OW<\inf_{\partial O}W$. Then both deficiency indices of $p^2-|q|^2-e^{ka}W$ are infinite, whatever $W$ is outside $O$. Terms $U_1(a,y)$ whose derivatives of all orders are $O(e^{k'a})$ on $O$, $k'<k$, may be added. The same is true for open $O$ with non-compact closure, if $M$ has bounded geometry, all derivatives of $W$ are bounded on $O$, and $\{y\in O:W\le\inf_OW+\delta\}$ has a positive distance from $\partial O$ for some $\delta>0$. (If $M$ is a point and $W>0$, the indices are $(1,1)$.)
+\end{theorem}
+
+\begin{theorem}\label{T3}
+Let $n\ge1$ and $U=e^{ka}W$ with {\rm(\ref{H})}. Let there be finitely many points $y_i$ with $W(y_i)>0$, $\nabla W(y_i)=0$ and a nondegenerate Hessian that has at least one negative eigenvalue. Suppose that for every neighbourhood $O$ of these points there is $\varepsilon>0$ such that {\rm(\ref{G})} holds outside $O$. Then $\Th$ has exactly one self-adjoint extension. The classical universes that reach infinite volume in finite clock time form a set of measure zero, and all others exist for all clock times.
+\end{theorem}
+
+\begin{corollary}\label{C4}
+Let $n\ge1$ and $U=e^{ka}W$ with {\rm(\ref{H})}. Suppose that the critical points of $W$ with $W\ge0$ are finite in number, nondegenerate and at levels $W>0$, and that {\rm(\ref{G})} holds outside each neighbourhood of them. Then the following are equivalent: {\rm(i)} $\Th$ has exactly one self-adjoint extension; {\rm(ii)} $W$ has no local minimum at a positive level; {\rm(iii)} almost every classical universe exists for all clock times. If they fail, both indices are infinite.
+\end{corollary}
+\noindent In short: a stable shape that can expand without limit destroys uniqueness, an unstable one does not. That no quantum states follow unstable classical channels was proved by Ira Herbst and Erik Skibsted in another setting \cite{HeS}, and the mechanism is the same (Section \ref{sec:earlier}). An example with one shape variable is
+\begin{equation}\label{ex}
+U=e^{ka}(c-b\cosh\kappa_1y),\qquad 0<\kappa_1<k,\ c>b>0:\ \text{ exactly one extension.}
+\end{equation}
+For $k=4$, $\kappa_1=2$ this was shown in \cite{C5} by an exact transformation. The lower bound $w\ge c_0$ in (\ref{H}) is needed. For $U=e^{ka}(ce^{o_1y}-be^{o_2y})$, $k>o_2>o_1>0$, the only static shape is unstable, but the potential fades out for $y\to-\infty$, where the universe expands without limit, and the indices are infinite \cite[Corollary 3]{C5}. That (\ref{G}) is uniform is needed too: $W=1+e^y$ has no static shape, but it becomes static for $y\to-\infty$, and the indices are infinite by Theorem \ref{T5} (b).
+
+\begin{conjecture}\label{conj}
+Let $U$ be a finite sum of exponentials of linear functions on $\R^{1+n}$ with real coefficients. $\Th$ has exactly one self-adjoint extension if and only if almost every orbit of the Hamiltonian $p^2-|q|^2-U$ with $H\ge0$ exists for all times.
+\end{conjecture}
+\noindent Some restriction on $U$ is necessary, because classical and quantum completeness are different in general (Section \ref{sec:earlier}). The conjecture agrees with all cases decided in \cite{C1,C3,C5} and here. Why should it be true? In the variable $a$ the wave equation behaves like a Schr\"odinger equation with Planck constant $e^{-ka/2}$. An open set of escaping orbits contains more and more cells as the volume grows; a thin set contains less than one. By itself this proves nothing: for $-\Delta$ on $\R^3$ without one point almost every orbit exists for all times, the orbits that stop also form a thin set, and yet there are several self-adjoint extensions \cite[Theorem X.11]{RS}. In Theorem \ref{T3} the potential has no structure on the scale of the wave length, and $\Th$ is elliptic away from the energy shell; this excludes such behaviour. Section \ref{sec:open} names cases that could refute the conjecture.
+
+\subsection{A class that is decided}
+\begin{theorem}\label{T5}
+Let $n\ge0$, $W_1=\sum_ic_ie^{w_i\cdot y}$ a finite sum on $\R^n$ with $c_i>0$ and distinct $w_i\in\R^n$, $\kappa\in\R$, and
+\[
+\Th=p^2-|q|^2-e^{ka}\bigl(W_1(y)-\kappa\bigr).
+\]
+Let $D$ be the distance from $0$ to the convex hull of the $w_i\ne0$ ($D=\infty$ if there is none).
+\begin{enumerate}\itemsep1pt
+\item[(a)] If $\inf W_1<\kappa$, there is exactly one self-adjoint extension, and every classical universe with $p_\varphi\neq0$ recollapses. Finitely many terms $e^{k_ja}W_j$, $0\le k_j<k$, with sums $W_j$ of the same kind may be added to $U$.
+\item[(b)] If $\inf W_1>\kappa$, both indices are infinite for $n\ge1$ and $(1,1)$ for $n=0$, and an open set of classical universes reaches infinite volume in finite clock time.
+\item[(c)] If $\inf W_1=\kappa$ and $n\ge1$, both indices are infinite for $D<k$, and there is exactly one extension for $D>k$.
+\end{enumerate}
+\end{theorem}
+\noindent Here $\log\inf W_1=\max\sum s_i\log(c_i/s_i)$ over all $s_i\ge0$ with $\sum s_i=1$, $\sum s_iw_i=0$, and $\inf W_1=0$ if there is no such $s$. In gravity $\kappa$ is the curvature of a round sphere, and the terms of $W_1$ are gradient energies whose strengths are moduli. The case $\inf W_1=\kappa$, $D=k$ is the borderline mentioned above. By \cite[Theorem 5]{C1} there is one extension in it if one lightlike vector annihilates all walls. In general it is open, for instance for $U=e^{t+x}+e^{t+2x}$ on $\R^{1,1}$. (The undecided potential $e^{t+x}+e^{x}$ named in \cite{C1} touches the light cone as well, but it is not of the form considered here.)
+
+\subsection{Homogeneous spaces}
+\begin{theorem}\label{T6}
+Let space be a product of round spheres, compact hyperbolic spaces, all of dimension at least $2$, and a flat torus (each kind may be absent), with one radius for each factor, a massless scalar field as clock and no cosmological constant. There is exactly one self-adjoint extension if and only if there is at least one sphere or space is flat.
+\end{theorem}
+\noindent For two or more spheres together with a hyperbolic factor this was known up to total dimension ten \cite{C5}.
+
+\begin{theorem}\label{T7}
+Let $G$ be a compact connected Lie group and $G/H$ almost effective, of dimension $d\ge2$, such that the isotropy algebra $\hh$ fixes no nonzero tangent vector. Take all $G$-invariant metrics on $G/H$, diagonal or not, and a massless scalar field as clock. Then $\Th$ has exactly one self-adjoint extension, and every classical universe with $p_\varphi\ne0$ recollapses.
+\end{theorem}
+\noindent Examples are all $G/H$ with $\operatorname{rank}G=\operatorname{rank}H$, such as the flag manifolds $SU(m)/T$ with their $m(m-1)/2$ scale factors, and products of spheres of dimension at least two. The three-sphere as a group, Bianchi type IX, is \emph{not} included: there $\hh=0$. It also has one extension \cite{C3}, by a different proof, since its negative walls are lightlike.
+
+\begin{theorem}\label{T8}
+Theorem \ref{T7} remains true if one adds finitely many nonlinear waves of the following kind, without an expansion in their strength: equivariant maps $\Phi_j$ from $G/H$ to hyperbolic spaces of curvature $-c_j^{-2}$,
+\begin{equation}\label{wave}
+\Phi_j(x)=\bigl(\cosh(h_j/c_j),\ \sinh(h_j/c_j)\,Y_j(x)\bigr),
+\end{equation}
+where $h_j$ are the variables and $Y_j$ is a unit vector of $G$-harmonics in an irreducible real representation $V_j$ with $\dim V_j^H=1$. Invariant fluxes of degree between two and $d$ that are closed and co-closed for all metrics considered may be added.
+\end{theorem}
+\noindent These fields solve Einstein's equations exactly. They are waves of matter (nonlinear sigma models) with one variable for each $j$. Gravitational waves are not included.
+
+\begin{corollary}\label{C9}
+In the following models there is exactly one extension, although their billiard table without the clock is a compact polytope in hyperbolic space. (i) $S^3$ with round metric, in $3+1$ dimensions, and $m\ge2$ waves {\rm(\ref{wave})} with $\sum c_j^2<\frac32$ ($8\pi G=1$). (ii) $S^2\times S^2\times S^2$ with three radii, in $6+1$ dimensions, and a four-form flux through each pair of spheres; also with waves on the spheres and $\sum c_j^2<\frac12$.
+\end{corollary}
+\noindent A compact table means that without the clock the approach to the singularity is chaotic \cite{DHN}. With the clock running this is different: for $p_\varphi\ne0$ every single universe bounces only finitely often, as Vladimir Belinskii and Isaak Khalatnikov found \cite{BK}. The corollary is about the operator, not about chaotic orbits of the full constraint.
+
+\smallskip\noindent\textbf{Two examples.} Let a map $S^3\to S^3$ of winding number one, a ``texture'' whose target has the radius $f$, be added to a universe with space $S^3$. Richard Davis found that such a closed universe expands like an open one if $f$ is large \cite{Da}.
+\begin{proposition}\label{P10}
+Let space be $S^3$ with left-invariant diagonal metrics and the map $g\mapsto gv$, with $f$ in units $8\pi G=1$ and a further massless scalar field as clock. For $0\le f^2<2$ there is exactly one extension, for $f^2\ge2$ both indices are infinite.
+\end{proposition}
+\noindent If one keeps the sphere round, the case $f^2=2$ gives $\Th=p^2$ and one extension. So freezing the shape can change the answer. The statement concerns this symmetric model: outside it the map can unwind.
+\begin{proposition}\label{P11}
+Let space be a product of $r$ round spheres of dimensions $d_j\ge2$, $d=\sum d_j$, with a perfect fluid $p=-\frac{d-2}d\rho$ of amount $\mu>0$ and a massless scalar field as clock. For $r=1$ and $\mu$ above a critical value $\mu_c$ the indices are $(1,1)$. For $r\ge2$ there is a critical value $\mu_c$ as well: for $\mu>\mu_c$ the universe with balanced radii expands for ever, but for every $\mu\ne\mu_c$ there is exactly one extension.
+\end{proposition}
+\noindent The balanced universe is unstable: if one sphere is a little smaller, it shrinks further, its curvature grows, and everything recollapses.
+
+\subsection{Relation to earlier work}\label{sec:earlier}
+\emph{Recollapse.} John Barrow, Gregory Galloway and Frank Tipler formulated the closed-universe recollapse conjecture \cite{BGT}. Xue-feng Lin and Robert Wald proved it for Bianchi type IX \cite{LW}. Simone Calogero and J.\ Mark Heinzle found closed type IX models that satisfy the strong energy condition and expand for ever \cite{CH}; Heinzle, Niklas R\"ohr and Claes Uggla treated perfect fluids \cite{HRU}. Textures are due to Davis \cite{Da}; see also \cite{HaS}. That the expansion rate, scaled with the power of the curvature, never increases is a special case of the monotone volume of Arthur Fischer and Vincent Moncrief \cite{FM}.
+
+\emph{Homogeneous Einstein metrics.} Static shapes of $G/H$ without matter are invariant Einstein metrics (McKenzie Wang and Wolfgang Ziller \cite{WZ}). Christoph B\"ohm, Wang and Ziller proved that the scalar curvature $S$ on metrics of unit volume satisfies the Palais--Smale condition on $\{S>\varepsilon\}$ \cite{BWZ}. We know that paper from its review only. Our condition (\ref{G}) for $G/H$ concerns the complementary region, where $S$ is at most small compared with $w$. The analogue for the Ricci flow is a theorem of B\"ohm \cite{Bo}: homogeneous Ricci flows on compact homogeneous spaces other than tori die in finite time; see also \cite{BL}.
+
+\emph{Unstable orbits.} Ira Herbst and Erik Skibsted proved that no quantum states follow unstable classical channels, for a class of Hamiltonians that contains Schr\"odinger operators with potentials of degree zero \cite{HeS}. Related results are due to Andrew Hassell, Richard Melrose and Andr\'as Vasy \cite{HMV1,HMV2}. Theorem \ref{T3} rests on the same mechanism, instability against the uncertainty relation. The situation is different in two respects: the kinetic form is Lorentzian, and the question is the number of self-adjoint extensions and not scattering. In \cite{HeS} a normal form is used, which requires the absence of certain resonances. Our proof uses instead an operator inequality for functions that vanish on the stable manifold (Section \ref{sec:unc}), and there is no such condition.
+
+\emph{Classical and quantum completeness.} Jeffrey Rauch and Michael Reed gave examples that neither implies the other \cite{RR}; see \cite[Section X.1]{RS} and, on manifolds, Mikhail Shubin \cite{Sh}, Yves Colin de Verdi\`ere and Corentin Le Bihan \cite{CL}, Kouichi Taira \cite{Ta} and \cite{C2}. This does not contradict Corollary \ref{C4}. The potentials in such examples are irregular near infinity, one of them with ever higher spikes \cite[Section X.1]{RS}, while (\ref{H}) bounds the derivatives of $W$ of every order by multiples of $w$.
+
+\emph{Quantum cosmology.} Tomasz Paw{\l}owski and Abhay Ashtekar showed for the scalar clock that a positive cosmological constant leaves several extensions \cite{PA}; Sridip Pal and Narayan Banerjee studied extensions for anisotropic models \cite{PB}; Steffen Gielen and Luc\'{\i}a Men\'endez-Pidal compared clocks and recollapse \cite{GM}. This paper continues \cite{C1,C3,C5,C6}. For positive exponentials the criterion of \cite{C1} is not contained in Theorem \ref{T1}: Bianchi types I, II, VI$_0$ and VII$_0$ expand for ever, but in infinite clock time, and have one extension.
+
+We searched INSPIRE, zbMATH, arXiv, GitHub and \texttt{physics-commons} on 30 December 2026, mostly titles and abstracts. The search was limited, and we make no claim of priority.
+
+\section{Motion and quantisation}\label{sec:set}
+\subsection{The constraint}\label{sec:con}
+Let space have dimension $d$, metric $g$ and logarithms $x_1,\dots,x_d$ of scale factors, $\sigma=\sum x_a$, and let the lapse be proportional to $\sqrt g=e^\sigma$. In suitable units the constraint of a homogeneous model with a massless scalar field $\varphi$ is \cite[(2.1)]{C5}
+\begin{equation}\label{con}
+p_\varphi^2=\frac{(\sum_ap_a)^2}{d-1}-\sum_ap_a^2-U,\qquad U=-4gR+(\text{matter energy times }g),
+\end{equation}
+where $R$ is the scalar curvature of space. So covectors have the product
+\begin{equation}\label{ip}
+\ip w{w'}=\frac{(\sum_aw_a)(\sum_aw_a')}{d-1}-\sum_aw_aw_a'
+\end{equation}
+of signature $(1,d-1)$. Positive curvature gives negative terms in $U$. Both $gR$ and gradient energies scale like $g^{(d-1)/d}$. In linear coordinates $(a,y)$ that are orthonormal for (\ref{ip}), with $a$ along $\sigma$, this power is $e^{ka}$ with $k^2=4(d-1)/d$, and (\ref{con}) becomes $p_\varphi^2=\Th$ with $\Th$ as in (\ref{wdw}). For metrics that are not diagonal see Section \ref{sec:GH}.
+
+\subsection{Scaled variables}
+Let $H=p^2-|q|^2-U$. The motion is $a'=2p$, $y'=-2q$, $p'=\partial_aU$, $q'=\nabla U$ (covariant derivative along $y$), and $f'=\{H,f\}$ is the derivative of $f$ along it. Put
+\[
+l=e^{ka/2},\quad\Pi=\frac pl,\quad K=\frac ql,\quad E=\frac H{l^2},\quad Z_j=e^{(k_j-k)a}W_j,\quad Z=\sum_jZ_j,\qquad \dot f=\frac{f'}l .
+\]
+Then $\Pi^2=|K|^2+W+Z+E$ and
+\begin{equation}\label{mot}
+\begin{gathered}
+\dot a=2\Pi,\quad\dot y=-2K,\quad\dot K=\nabla W+\nabla Z-k\Pi K,\quad\dot E=-2k\Pi E,\\
+\dot\Pi=-k(|K|^2+E)-\sum_j(k-k_j)Z_j .
+\end{gathered}
+\end{equation}
+For the last equation use $\dot\Pi=l^{-2}\partial_aU-k\Pi^2$ and the constraint. The potential $W$ has dropped out: for $H\ge0$ the scaled expansion rate $\Pi$ never increases, whatever $W$ is. It stops decreasing only if $E=Z=0$ and the shape is at rest, $K=0$, and stays at rest, $\nabla W=0$. Then $\Pi^2=W\ge0$. This is why static shapes at levels $\ge0$ matter.
+
+\subsection{Symbols}
+Let $X=\R\times M$ with points $x=(a,y)$ and momenta $P=(p,q)$, let $G\ge1$ be smooth with $|\nabla^jG|\le C_jG$, and $N=(G+p^2+|q|^2)^{1/2}$. In geodesic normal coordinates on balls of a fixed small radius we write $f\in S(N^s)$ if $|\partial_x^j\partial_P^if|\le C_{ij}N^{s-|i|}$, uniformly in the centre of the ball. For $M=\R^n$ let $\Op(f)$ be the Weyl quantisation with a kernel that is cut off smoothly at a fixed finite distance \cite[Section 6.2]{C6}. For curved $M$ let $\sum_\nu\psi_\nu^2=1$ be a partition of unity with $\supp\psi_\nu$ in such balls $B_\nu$, with uniformly bounded derivatives and a uniformly finite number of overlaps, and
+\begin{equation}\label{Op}
+\Op(f)=\sum_\nu\psi_\nu\Op^W_\nu(f)\psi_\nu ,
+\end{equation}
+where $\Op_\nu^W$ is the Weyl quantisation in the normal coordinates of $B_\nu$, acting on half-densities.
+
+\begin{lemma}\label{calc}
+{\rm(i)} $\Op(1)=1$. For real $f$ the operator $\Op(f)$ is symmetric, and for $f\in S(1)$ it is bounded. {\rm(ii)} For $f\in S(N^s)$, $g\in S(N^t)$ the operator $\frac12(\Op(f)\Op(g)+\Op(g)\Op(f))$ is $\Op(fg)$ modulo $\Op(S(N^{s+t-2}))$, and $i[\Op(f),\Op(g)]$ is $\Op(\{f,g\})$, $\{f,g\}=\partial_Pf\cdot\partial_xg-\partial_xf\cdot\partial_Pg$, modulo $\Op(S(N^{s+t-3}))$. {\rm(iii)} If $0\le f\in S(N)$, then $\Op(f)\ge-C$. {\rm(iv)} If $|\nabla^jU|\le C_jG$, then $\Th=\Op(H)+\Op(r)$ with $r\in S(1)$. All bounds depend only on those of the symbols.
+\end{lemma}
+\begin{proof}
+For $M=\R^n$ this is \cite[Lemma 9]{C6}, and (iv) holds with $r=0$. Let $M$ be curved. (i) is clear. In a chart, a change of coordinates changes the Weyl symbol of an operator on half-densities only in second order, that is, by a term in $S(N^{s-2})$ \cite[Theorem 18.5.10]{Ho}. The symbol of $\psi\Op^W(f)\psi$ is $\psi^2f$ modulo $S(N^{s-2})$, because the terms of first order cancel. So in every chart $\Op(f)$ has the Weyl symbol $f$ modulo $S(N^{s-2})$, and (ii) follows from the Weyl calculus in the chart. (iii) follows from the sharp G{\aa}rding inequality for each $\nu$ and $\sum\psi_\nu^2=1$. (iv) On half-densities $-\Delta_M$ has the Weyl symbol $|q|^2$ plus a bounded function with bounded derivatives.
+\end{proof}
+
+\begin{lemma}\label{crit}
+Let $|\nabla^jU|\le C_jG$. Suppose that there are real functions $b_A$, $A\ge A_0$, with $N\le\Lambda_A$ on $\supp b_A$, $b_A\in S(1)$ uniformly in $A$, and
+\[
+\{H,b_A\}=c_AH+r_A+d_A,\qquad c_A\in S(N^{-1}),\quad0\le r_A\in S(N),\quad d_A\in S(1)\quad\text{uniformly in }A,
+\]
+all zero for $N>\Lambda_A$, such that for each compact set in phase space $b_A=1$ and $c_A=r_A=d_A=0$ on it for large $A$. Then $\Th$ has exactly one self-adjoint extension.
+\end{lemma}
+\begin{proof}
+For $M=\R^n$ this is \cite[Lemma 10]{C6}. We recall the argument. $\Th$ is real, so it suffices that $v\in L^2$, $\Th v=zv$, $\im z<0$ imply $v=0$. For bounded symmetric $B$ with smooth kernel of compact support
+\begin{equation}\label{comm}
+2\im z\,\ip v{Bv}=\ip v{i[\Th,B]v},
+\end{equation}
+and by cut-offs in $x$ this extends to $B=\Op(b_A)$. By Lemma \ref{calc} $i[\Th,B]=\frac12(\Op(c_A)\Th+\Th\Op(c_A))+\Op(r_A)+\Op(d_A)+\Op(e_A)$ with $e_A\in S(N^{-1})$. Bounded families of symbols in $S(1)$ that vanish on growing compact sets give operators that tend to $0$ strongly. This applies to $c_A$, $d_A$ and, since $\Op(1)=1$, to $e_A$. With Lemma \ref{calc} (iii), applied to $r_A$ away from a large compact set, the right-hand side of (\ref{comm}) is at least $-o(1)$, while the left-hand side tends to $2\im z\norm v^2$. The proof uses only the statements of Lemma \ref{calc}, so it holds for curved $M$.
+\end{proof}
+
+\section{No static shape at a nonnegative level: proof of Theorem \ref{T1}}\label{sec:T1}
+\subsection{Notation}
+Let $G=1+l^2w+\sum_je^{k_ja}W_j$, so $N^2=1+l^2R^2$ with $R^2=\Pi^2+|K|^2+w+Z$. By (\ref{H}) $|\nabla^jG|\le C_jG$ and $|\nabla^jU|\le C_jG$. Let
+\[
+Z_0=\{|H|\le d_0N^2,\ N\ge C_1\} ;
+\]
+there $|E|\le2d_0R^2$. Let $m^2=p^2+l^2T$ and $\Sigma=m/l=(\Pi^2+T)^{1/2}$. Then
+\begin{equation}\label{Sig}
+\Sigma^2=|K|^2+W_1+Z+E,\qquad R^2=2\Sigma^2-E,
+\end{equation}
+so $m\ge cN$ on $Z_0$. Put $\mathsf D=|K|^2+Z$, $\phi=\ip{\nabla W}K/(wR)$, $k_*=\min_j(k-k_j,k)>0$. The vector $\nabla W/w$ is bounded with all derivatives, so $|\phi|\le C$. From (\ref{mot}), on $Z_0$,
+\begin{gather}\label{Pd}
+\dot\Pi\le-k_*\mathsf D-kE,\qquad|\dot R/R|\le C(|K|+Z/R+d_0R),\\\label{phd}
+\dot\phi\ge\frac{|\nabla W|^2}{wR}-C\Bigl(|K|+\frac ZR+d_0R\Bigr),\qquad|\dot\phi|\le CR .
+\end{gather}
+
+\noindent\emph{Alternative.} Let $k_0>0$ be small. Either (A) $\mathsf D\ge k_0^2R^2$, or (B) $\mathsf D<k_0^2R^2$. In case (B) $W=\Pi^2-\mathsf D-E\ge-(k_0^2+2d_0)R^2$, and $R^2=W+2\mathsf D+E+w\le2w+(2k_0^2+2d_0)R^2$, so $w\ge\frac13R^2$ and $W\ge-\varepsilon w$ if $k_0,d_0$ are small. By (\ref{G}) and (\ref{phd})
+\begin{equation}\label{B}
+\dot\phi\ge2c_1R\quad\text{in case (B)},\qquad c_1=\varepsilon^2/12 .
+\end{equation}
+The constants are chosen in the order $k_0$; $\mu,\delta$; $\eta$; $\nu$; $d_0$; $C_1$, each small (or $C_1$ large) depending on those before it.
+
+\subsection{Rise and turn}
+For $\Pi\ge\frac\eta4R$ let $f_+=\log p-(1-\delta)\frac k2a-\mu\phi$. Then $\dot f_+=\dot\Pi/\Pi+\delta k\Pi-\mu\dot\phi$. In case (A) this is at most $-k_*k_0^2R+8kd_0R/\eta+\delta kR+\mu CR$, in case (B) at most $8kd_0R/\eta+\delta kR-2c_1\mu R$. We take $\mu C$ and $\delta k$ small compared with $k_*k_0^2$, $\delta k$ small compared with $c_1\mu$, and $d_0$ small compared with $\eta$. So
+\begin{equation}\label{rise}
+\dot f_+\le-cR\qquad(\Pi\ge\tfrac\eta4R).
+\end{equation}
+For $|\Pi|\le\eta R$ let $\mathsf F=\Pi/R-\nu\phi$. By (\ref{Pd}) $(\Pi/R)\dot{}\le-k_*\mathsf D/R+2kd_0R+\eta C(|K|+Z/R+d_0R)\le-\frac{k_*}2\mathsf D/R+C'\eta^2R+Cd_0R$. In case (A) the first term dominates if $\eta^2$, $\nu$ and $d_0$ are small compared with $k_0^2$. In case (B) $-\nu\dot\phi\le-2c_1\nu R$ dominates if $C'\eta^2\le\frac12c_1\nu$ and $d_0$ is small compared with $\nu$. Both hold for $\nu=c'\eta$ with a small fixed $c'$ and small $\eta$, and then $|\mathsf F-\Pi/R|\le\eta/100$ and
+\begin{equation}\label{turn}
+\dot{\mathsf F}\le-c_\eta R\qquad(|\Pi|\le\eta R).
+\end{equation}
+
+\subsection{Fall}
+Here (\ref{G}) is not used. Let $\Pi<0$ and
+\begin{gather*}
+\xi=\frac pm=-s,\qquad t=1-s^2=\frac T{\Sigma^2},\qquad y_*=\frac{|K|}\Sigma,\qquad e=\frac E{\Sigma^2},\\
+\zeta=\sum_j\Bigl(1-\frac{k_j}k\Bigr)\frac{Z_j}{\Sigma^2},\qquad\ip{\nabla T}K=-ckT|K| ,
+\end{gather*}
+so that $|c|\le\gamma$ by (\ref{H}) and $0\le\zeta\le1-y_*^2-e$ by (\ref{Sig}). From (\ref{mot})
+\begin{equation}\label{lm}
+(\log m)\dot{}=k\Sigma\bigl[-s(1-y_*^2-e-\zeta)+c\,t\,y_*\bigr],\qquad\dot\xi=k\Sigma\,t\,\bigl[s\,c\,y_*-y_*^2-e-\zeta\bigr].
+\end{equation}
+For a function $\mathsf G(s)\ge0$ let $g_0'(\xi)=\mathsf G(s)/s$. Then $(\log m+g_0(\xi))\dot{}=k\Sigma sF$ with
+\begin{equation}\label{F}
+F=-(1-y_*^2-e-\zeta)+\frac ts\Bigl[c(1+\mathsf G)y_*-\frac{\mathsf G}s(y_*^2+e+\zeta)\Bigr].
+\end{equation}
+$F$ is affine in $\zeta$ and in $\mathsf G$. Let first $e=0$. For $\mathsf G=(1+s^2)/t$ the values at the two ends are
+\begin{equation}\label{ends}
+F|_{\zeta=0}=-\Bigl(\frac{y_*}s-c\Bigr)^2-(1-c^2),\qquad F|_{\zeta=1-y_*^2}=-\frac{(s-cy_*)^2+1-c^2y_*^2}{s^2},
+\end{equation}
+both at most $-(1-\gamma^2)$. This choice is not bounded for $s\to1$. For $\mathsf G=\mathsf G_1=\frac{1+\gamma}{1-\gamma}$ we have $F|_{\zeta=1-y_*^2}\le\frac ts[\gamma(1+\mathsf G_1)-\mathsf G_1]=-\frac ts$ and $F|_{\zeta=0}\le-(1-y_*^2)+\frac ts\beta(y_*)$, $\beta(y)=\gamma(1+\mathsf G_1)y-\mathsf G_1y^2$, $\beta(1)=-1$. So $\beta\le-\frac12$ for $y\ge1-c_2$, and for $y\le1-c_2$ the first term dominates if $s\ge s_1$ with $s_1$ close to $1$. Take the first choice for $s\le s_1$, the second for $s\ge s_1'\in(s_1,1)$ and a convex combination in between. Then $F\le-ct$ for $s\ge\frac\eta8$. This remains true for small $e$. For $s\le s_1'$ the change is at most $Cd_0/\eta^2$. For $s\ge s_1$, at $\zeta=1-y_*^2-e$, $F\le\frac ts[\gamma(1+\mathsf G)(1+Cd_0)-\mathsf G]<0$, and at $\zeta=0$ one argues as before with $u=1-y_*^2-e\ge0$ in place of $1-y_*^2$. We cut $g_0'$ off smoothly between $\xi=-\frac\eta4$ and $\xi=-\frac\eta8$. For $\Pi\le-\frac\eta4R$ we have $s\ge0.35\,\eta$, since $R^2\ge1.99\,\Sigma^2$ for small $d_0$; so the cut is not seen there. With $\delta'=\delta/2$ the bounded function $g_0$ gives $f_-=\delta'(\log m+g_0(\xi))$ with
+\begin{equation}\label{fall}
+\dot f_-\le0\quad(\Pi\le-\tfrac\eta4R),\qquad|\dot f_-|\le CR\quad\text{on }Z_0 .
+\end{equation}
+
+\subsection{Gluing and end of the proof}\label{sec:glue}
+The difference $f_+-f_-$ is not bounded at the turn. So we truncate the volume term. Let $\theta$ be smooth, $\theta(x)=x$ for $x\ge-C'$, constant for $x\le-C'-2$, $0\le\theta'\le1$; let $\ell_1$ be smooth, $\ell_1=\log$ on $[\frac\eta4,\infty)$ and bounded on $(-\infty,\frac\eta4]$; let $h_1$ be smooth and nondecreasing, $0$ on $(-\infty,-\frac\eta2]$ and $1$ on $[\frac\eta2,\infty)$, with $h_1\le Ch_1'$ on $(-\infty,\frac25\eta]$ and $1-h_1\le Ch_1'$ on $[-\frac25\eta,\infty)$ (for instance with exponential flatness at both ends). Put
+\[
+f_+^A=\log(lR)+\ell_1(\Pi/R)-(1-\delta)A\,\theta(ka/2A)-\mu\phi,\qquad f_A=f_-+h_1(\mathsf F)\,(f_+^A+K_0-f_-).
+\]
+Because $l^2w\le N^2$ and $w\ge c_0$, $A\theta(ka/2A)\le\log N+C$. So $f_+^A\ge\delta\log N-C$ where $\Pi/R\ge-\eta$, and for large $K_0$
+\begin{equation}\label{low}
+f_+^A+K_0-f_-\ge\tfrac12K_0+\tfrac\delta2\log N\ \ (h_1\ne0),\qquad f_A\ge\tfrac\delta2\log N-C .
+\end{equation}
+\emph{Claim: $f_A'\le0$ on $Z_0$ where $A\le f_A\le2A$.} We have $f_A'=h_1'\mathsf F'(f_+^A+K_0-f_-)+h_1f_+^{A\prime}+(1-h_1)f_-'$, and by (\ref{turn}) and (\ref{low}) the first term is at most $-cNK_0h_1'$. Let $\Pi/R\ge\frac\eta4$. If $ka/2A\ge-C'$, then $f_+^{A\prime}\le-cN$ by (\ref{rise}), and $(1-h_1)|f_-'|\le Ch_1'N$ is absorbed for large $K_0$. If $ka/2A<-C'$, then $f_+^A\ge\frac{C'}2A-C$ and $h_1\ge h_*>0$, so $f_A>2A$ for $C'=6/h_*$ and large $A$. For $|\Pi/R|\le\frac\eta4$ both $h_1$ and $1-h_1$ are at most $Ch_1'$, and the other terms are absorbed. For $\Pi/R\le-\frac\eta4$ we use (\ref{fall}) and absorb $h_1|f_+^{A\prime}|\le Ch_1'N$.
+
+On $Z_0$ the functions $\log m$, $g_0(\xi)$, $\log(lR)$, $\ell_1$, $\phi$, $\mathsf F$ have derivatives as symbols in $S(1)$, and $|f_+^A-f_-|\le C(A+\log N)$. Where $A\le f_A\le2A$, $\log N\le CA$ by (\ref{low}). Let $\chi$ be smooth and nonincreasing, $1$ on $(-\infty,1]$ and $0$ on $[2,\infty)$. Then $\chi(f_A/A)\in S(1)$ uniformly. Let $\st=1-\chi$, let $\psi$ be a cut-off function of $H/N^2$, $1$ for $|H|\le\frac12d_0N^2$ and $0$ for $|H|\ge d_0N^2$, and
+\begin{equation}\label{bA}
+b_A=1-\st(N/C_1)\bigl[1-\psi\chi(f_A/A)-(1-\psi)\chi(\log N/A)\bigr].
+\end{equation}
+For $N\ge2C_1$ the term $\psi A^{-1}\chi'(f_A/A)f_A'\ge0$ of $\{H,b_A\}$ belongs to $r_A$. The terms $(1-\psi)\{H,\chi(\log N/A)\}$ and $\{H,\psi\}(\dots)$, where $\{H,\psi(H/N^2)\}=\psi'H\{H,N^{-2}\}$, are functions in $S(N^{-1})$ times $H$. The part with $N\le4C_1$ belongs to $d_A$. On a compact set $b_A=1$ for large $A$. Lemma \ref{crit} gives exactly one extension.
+
+\subsection{The classical motion}\label{sec:cl}
+Let $H\ge0$. Then $\Pi$ is nonincreasing by (\ref{mot}). Where $N\le C_1$ or $|H|\ge d_0N^2$, $N$ is at most some $N_1$, which depends on $H$. Consider a time interval on which the orbit is in $Z_0$. In $|\Pi|\le\eta R$ the bounded function $\mathsf F$ falls at the rate $c_\eta R$, and $|\dot N|\le CRN$; so $N$ grows there at most by a constant factor, and $\Pi/R$ passes this region only downwards. In $\Pi\le-\frac\eta4R$ the function $f_-$ does not increase and $m\ge cN$; so again $N$ grows at most by a constant factor. In $\Pi\ge\frac\eta4R$ the function $f_+$ does not increase, and $l\le Cp$, since $\Pi\ge cR\ge cc_0^{1/2}$. With $\log p=f_++(1-\delta)\frac k2a+\mu\phi$ this gives $\delta\log p\le C-(1-\delta)\frac k2a_1+\log N$, with $a$ and $N$ on the right taken at the beginning of the interval.
+
+If $\Pi>0$ at all future times, $a$ is increasing, $a_1$ is bounded below, and $N$ is bounded. If $\Pi\le0$ from some time on, $N$ is bounded from then on. As $|a'|,|y'|\le2N$, the orbit exists for all future times, and by reversal of time for all past times.
+
+Let $H>0$. If $\Pi>0$ at all future times, then $N\ge lc_0^{1/2}$ bounds $a$ from above, so $E=H/l^2\ge c$, and $\dot\Pi\le-kc$ for an infinite time, a contradiction. So $\Pi$ becomes negative, and then $\Pi\le-c$. If $a$ had a finite limit, $a'=2l\Pi\le-c'$ would be a contradiction. So $a\to-\infty$. This proves Theorem \ref{T1}.\qed
+
+\section{Wells at a positive level: proof of Theorem \ref{T2}}\label{sec:T2}
+\subsection{An observable that grows}
+Let $W_0=\inf_OW$, and $\delta>0$ with $W_0+3\delta<\inf_{\partial O}W$ and $(2\delta)^{1/2}\le W_0/4$. Let first $U=e^{ka}W$. On $O$ let $\Xi=|K|^2+W(y)-W_0+E^2$. By (\ref{mot})
+\begin{equation}\label{Xi}
+\dot\Xi=-2k\Pi(|K|^2+2E^2)\le0\quad\text{for }\Pi>0,\ \text{at every energy.}
+\end{equation}
+Where $\Xi\le2\delta$ we have $W\le W_0+2\delta$, $|K|^2\le2\delta$, $|E|\le W_0/4$ and $\Pi^2=E+|K|^2+W\ge\frac12W_0$. Let $\eta_0$ be smooth and nondecreasing, $0$ on $(-\infty,0]$, $1$ on $[1,\infty)$, and for large $a_0$
+\[
+b=\chi(\Xi/\delta)\,1_O\,1_{\{\Pi>0\}}\,\eta_0(a-a_0),\qquad c=\Bigl(1-\frac{l_0}{2l}\Bigr)b,\qquad l_0=e^{ka_0/2}.
+\]
+$b$ is smooth, $\frac12b\le c\le b$ and $\{H,b\}\ge0$. As $\dot l=k\Pi l$,
+\begin{equation}\label{lam}
+\{H,c\}\ge\tfrac12l_0k\Pi\,b\ge\lambda c,\qquad\lambda=l_0k(W_0/8)^{1/2}.
+\end{equation}
+Near $\supp c$ the operator $\Th$ has coefficients of the class with $N\sim l$. So $C=\Op(c)$ is bounded by some $C_2$, and by the sharp G{\aa}rding inequality for $\{H,c\}-\lambda c\in S(l)$
+\begin{equation}\label{gard}
+i\bigl(\ip{\Th v}{Cv}-\ip{Cv}{\Th v}\bigr)\ge\lambda\ip v{Cv}-C_3\norm v^2\qquad(v\in\Cc),
+\end{equation}
+with $C_2,C_3$ independent of $a_0$. By continuity (\ref{gard}) holds on the domain of the closure $\Th_0$ of $\Th$.
+
+\subsection{Infinite indices}
+$\Th$ is real, so its indices are equal, $(m,m)$, and there is a self-adjoint extension $A$. Suppose $m<\infty$. Then $D(A)/D(\Th_0)\cong\mathbb C^m$. Let $\Gamma:D(A)\to\mathbb C^m$ be the quotient map, bounded in the graph norm, and $\sigma:\mathbb C^m\to D(A)$ a linear right inverse. Let $S=\lambda^{-1}\log(16C_2)=O(l_0^{-1})$.
+
+\emph{(1) Many packets.} Let $\rho\in\Cc$ be a bump in a small ball around $(a_0+2,y_0)$ with $W(y_0)$ close to $W_0$, and $V$ the span of the functions $\rho e^{iP\cdot x}$ with $P$ in a lattice of large fixed mesh and $|P-P_0|\le\epsilon l_0$, $P_0=(lW_0^{1/2},0)$ at $a=a_0+2$. Then $\dim V\ge cl_0^{1+n}$, $\ip v{Cv}\ge\frac14\norm v^2$ and $\norm{\Th^jv}\le C_jl_0^{2j}\norm v$ on $V$.
+
+\emph{(2) Few conditions.} For $v_0\in V$ let $v_s=e^{-isA}v_0$ and $g(s)=\Gamma v_s$. Since $\Th^jv_0\in\Cc$, $|g^{(j)}|\le C_jl_0^{2j+2}\norm{v_0}$. Divide $(0,S)$ into $l_0^{3/2}$ intervals of length $\tau=O(l_0^{-5/2})$ and require $g^{(i)}=0$ for $i<12$ at each left end. These are at most $12m(l_0^{3/2}+1)$ linear conditions, fewer than $cl_0^2\le\dim V$ for large $a_0$. So there is $v_0\in V$ with $\norm{v_0}=1$ and $|g|\le C\tau^{12}l_0^{26}\le Cl_0^{-4}$ on $(0,S)$. This is the only place where $n\ge1$ is used.
+
+\emph{(3) Contradiction.} Write $v_s=w_s+\sigma(g(s))$ with $w_s\in D(\Th_0)$. The difference of the two sides of (\ref{gard}) is nonnegative at $w_s$ and changes by at most $C|g|(\norm{Av_s}+l_0)=O(l_0^{-2})$ if $w_s$ is replaced by $v_s$. So $\mathsf g(s)=\ip{v_s}{Cv_s}$ satisfies $\mathsf g'\ge\lambda\mathsf g-C_3-1$ and $\mathsf g(0)\ge\frac14$, and for large $a_0$
+\[
+\mathsf g(S)\ge e^{\lambda S}\bigl(\tfrac14-(C_3+1)/\lambda\bigr)\ge\tfrac18e^{\lambda S}=2C_2 .
+\]
+But $|\mathsf g|\le C_2$. So the indices are infinite. In words: in the time $O(l_0^{-1})$, in which the packets run to infinite volume, a finite number of boundary conditions can take care of $O(l_0^{3/2})$ states only, and the well contains $l_0^{1+n}$.
+
+\emph{Additions.} With $U_1$ replace $\Xi$ by $\Xi+C_5e^{-(k-k')a/2}$; the derivative of the added term dominates the terms of size $O(e^{-(k-k')a})$ that $U_1$ causes. For open wells the proof used only uniform bounds on $O$ and a smooth cut-off at a positive distance from $\partial O$. If $M$ is a point, $p^2-We^{ka}$ on the line is in the limit circle case at $+\infty$ and in the limit point case at $-\infty$.\qed
+
+\smallskip In the well all orbits with $\Xi\le\delta$ and $\Pi>0$ reach $a=\infty$ in finite clock time, because $\Pi^2\ge\frac12W_0$ and $a'=2l\Pi$. They form an open set.
+
+\section{Wells at level zero, and proof of Theorem \ref{T5}}\label{sec:T5}
+\begin{theorem}\label{T0}
+Let $\R^n=\R^{n_1}\times\R^{n_2}$, $n_1\ge1$, $y=(y',y'')$, and $W=W_F(y')+W_r(y)$ with smooth $W_F\ge0$, $W_F(0)=0$, nondegenerate Hessian of $W_F$ at $0$ and $W_F\ge c_\epsilon>0$ for $|y'|\ge\epsilon$. Let $W_r=0$, or let $W_r$ be a finite sum of exponentials $c_ie^{w_i\cdot y}$, $c_i>0$, with $w_i\cdot v<0$ for all $i$ and one vector $v\in\R^{n_2}$. Then both indices of $p^2-|q|^2-e^{ka}W$ are infinite.
+\end{theorem}
+\begin{proof}
+This extends the argument of \cite[Theorem 4]{C6}. We write $t$ for $a$, $\mu=k/2$, $U=e^{kt}W=U_F+U_r$, and solve $f_{tt}=\Delta f-Uf$ for $t\ge t_0$ with data $(f,f_t)\in\Cc(\R^n)^2$ at $t_0$. Then $f(t)$ is smooth with compact support. We show $\int_{t_0}^\infty\norm{f(t)}^2dt<\infty$ for a $t_0$ that does not depend on the data. Integrals are over $\R^n$. Let $\mathsf T=\int|f_t|^2$, $\mathsf D=\int|\nabla f|^2$, $\mathsf V=\int U|f|^2$, $\mathsf E=\frac12(\mathsf T+\mathsf D+\mathsf V)$, $A_1=\re\int\bar ff_t$. Since $\partial_tU=kU$, $\mathsf E'=\mu\mathsf V$ and $A_1'=\mathsf T-\mathsf D-\mathsf V$. So
+\begin{equation}\label{e1}
+\bigl(\mathsf E+\tfrac\mu2A_1\bigr)'-\mu\bigl(\mathsf E+\tfrac\mu2A_1\bigr)=-\mu\mathsf D-\tfrac{\mu^2}2A_1 .
+\end{equation}
+By the lower bound for oscillators, $-\Delta_{y'}+L^2W_F\ge cL$ for $L\ge1$, we have $\norm f^2\le Ce^{-\mu t}\mathsf E$ and $|A_1|\le Ce^{-\mu t/2}\mathsf E$. Let $\zeta=\chi(|y'|/\epsilon)^2$ and
+\begin{gather*}
+A_2=\re\int\bar f_t\bigl(\zeta y'\cdot\nabla'f+\tfrac12\dv(\zeta y')f\bigr),\quad A_3=\re\int\zeta\bar ff_t,\quad A_4=-\re\int\zeta\bar f_t\,v\cdot\nabla''f .
+\end{gather*}
+Integration by parts, $y'\cdot\nabla'W_F\ge(2-C\epsilon)W_F$ and $y'\cdot\nabla'W_r\ge-C\epsilon W_r$ for $|y'|\le2\epsilon$, and $-v\cdot\nabla''W_r\ge2cW_r$ give
+\begin{align*}
+A_2'&\ge(1-C\epsilon)\int\zeta U_F|f|^2-C\epsilon\int\zeta U_r|f|^2-C\mathsf D-C_\epsilon\norm f^2,\\
+A_3'&=\int\zeta\bigl(|f_t|^2-|\nabla f|^2-U|f|^2\bigr)+\tfrac12\int(\Delta\zeta)|f|^2,\qquad
+A_4'\ge c\int\zeta U_r|f|^2-C_\epsilon\mathsf D .
+\end{align*}
+Let $\mathsf F_1=\mathsf E+\frac\mu2A_1-m_2A_2-\frac{m_2}2A_3-m_4A_4$ with $m_4=2m_2/c$, small $\epsilon$ and then small $m_2$. We use $|A_2|\le2\epsilon(\int\zeta|f_t|^2+\mathsf D)+C\norm f\norm{f_t}$ and $\mu m_4|A_4|\le\frac{m_2}8\int\zeta|f_t|^2+Cm_2\mathsf D$. In $\mathsf F_1'-\mu\mathsf F_1$ the coefficient of $\int\zeta|f_t|^2$ is at most $-\frac{m_2}4$, that of $\mathsf D$ at most $-\frac\mu2$, that of $\int\zeta U_F|f|^2$ at most $-\frac{m_2}4$, and that of $\int\zeta U_r|f|^2$ at most $m_2(\frac12+C\epsilon)-cm_4\le-m_2$. All other terms are at most $Ce^{-\mu t/2}\mathsf E$, and $\frac12\mathsf E\le\mathsf F_1\le2\mathsf E$ for $t\ge t_0$. So
+\[
+(e^{-\mu t}\mathsf F_1)'\le-c'e^{-\mu t}\Bigl(\mathsf D+\int\zeta U|f|^2\Bigr)+Ce^{-\mu t/2}e^{-\mu t}\mathsf F_1 .
+\]
+By Gronwall's lemma $\mathsf E\le Ce^{\mu t}$ and $\int e^{-\mu t}(\mathsf D+\int\zeta U|f|^2)dt<\infty$. In $|y'|\le\epsilon$ the oscillator bound for $\chi(|y'|/\epsilon)f$ gives $\int|f|^2\le Ce^{-\mu t}(\mathsf D+\norm f^2+\int\zeta U|f|^2)$, which is integrable in $t$. In $|y'|\ge\epsilon$ we have $U\ge ce^{kt}$ and $\int|f|^2\le Ce^{-kt}\mathsf V\le Ce^{-\mu t}$. This proves the claim. Let $\chi_1(t)$ be $0$ near $t_0$ and $1$ for large $t$. Then $\chi_1f$ is in the domain of $\Th^*$, and for two such functions the boundary form $\int(\bar f_0\partial_tf_1-\partial_t\bar f_0f_1)dy$ does not depend on $t$ and is nondegenerate on the infinite-dimensional space of data. So the indices, which are equal, are infinite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{T5}]
+(a) Let $\inf W_1<\kappa$. We apply Theorem \ref{T1} with $T=\kappa>0$. (\ref{H}) is clear with $w\ge\kappa$. Suppose that (\ref{G}) fails: there are $y_\nu$ and $\varepsilon_\nu\to0$ with $|\nabla W_1|\le\varepsilon_\nu(W_1+\kappa)$ and $W_1-\kappa\ge-\varepsilon_\nu(W_1+\kappa)$ at $y_\nu$. Then $W_1+\kappa\le3W_1$, and for a subsequence the shares $s_i^\nu=c_ie^{w_i\cdot y_\nu}/W_1(y_\nu)$ converge to $s_i$ with $\sum s_i=1$, $\sum s_iw_i=0$. (If there is no such $s$, this is a contradiction.) We multiply $w_i\cdot y_\nu+\log c_i=\log W_1(y_\nu)+\log s_i^\nu$ by $s_i$ and add: $\log W_1(y_\nu)\to\sum s_i\log(c_i/s_i)$. By the inequality between the arithmetic and geometric mean $W_1(y)\ge\exp\sum s_i\log(c_i/s_i)$ for every $y$. So $\lim W_1(y_\nu)\le\inf W_1<\kappa$, but $\liminf W_1(y_\nu)\ge\kappa$. If $\inf W_1>0$, the same argument for a minimising sequence of $\log W_1$ with $|\nabla\log W_1|\to0$, which exists by Ekeland's principle, gives the formula for $\inf W_1$ stated after the theorem.
+
+(b) Theorem \ref{T2} with $O=\{W_1<\inf W_1+1\}$. There the derivatives of $W_1$ are at most $CW_1$, so $O$ satisfies the conditions for open wells.
+
+(c) If $0$ is not in the hull of the $w_i\ne0$, then $\inf W_1$ is the constant term $c_0$ of $W_1$ (zero if there is none): by separation there is a direction in which all other terms tend to $0$. So $U$ is the sum of the walls $c_ie^{ka+w_i\cdot y}$, $w_i\ne0$, with positive coefficients. A combination of them with nonnegative coefficients is, up to a factor, $ka+\hat w\cdot y$ with $\hat w$ in the hull. It is timelike if $|\hat w|<k$ and spacelike if $|\hat w|>k$. So \cite[Corollaries 2 and 4]{C1} give the result. If $0$ is in the hull, $D=0$. Let $F$ be the smallest face of the hull that contains $0$, and $\R^{n_1}=\spn F$. The terms with $w_i\in F$ and the constant $c_0-\kappa$ form a function $W_F(y')$, which is strictly convex on $\spn F$, tends to infinity there, and has the minimum $0$, because $\inf W_1=\inf(W_F+\kappa)$. The other terms form $W_r$, and a supporting hyperplane of $F$ gives $v\perp\spn F$ with $w_i\cdot v<0$ for them. After a shift of $y'$ Theorem \ref{T0} applies.
+\end{proof}
+
+\section{Unstable static shapes: proof of Theorem \ref{T3}}\label{sec:T3}
+In this section $U=e^{ka}W$, $G=1+l^2w$, and $v\in L^2$ satisfies $\Th v=zv$ with $\im z<0$. We have to show $v=0$. Let $\varpi_i=W(y_i)^{1/2}$. The idea is this. Near $y_i$ and for large $a$, $v$ is described by a function $w(a)$ on $\R^n$ that obeys a Schr\"odinger equation in the variable $a$ with Planck constant $\hbar=1/l=e^{-ka/2}$, and $\norm{w(a)}^2$ is the flux of $v$ towards infinite volume. The classical motion near $y_i$ is hyperbolic. We show that late arrivals tend to zero, so that the flux that remains near $y_i$ has a limit $g_\infty$ and concentrates at the static shape. What is there at a large $a_0$ must have been extremely close to the stable manifold, closer than $\hbar$ allows. So $g_\infty=0$, and then the proof of Theorem \ref{T1} applies.
+
+\subsection{Away from the static shapes}
+For $\rho>0$ let the \emph{core} $\mathcal C_i(\rho)$ be the set where $|y-y_i|<\rho$, $|K|<\rho$, $\Pi>0$.
+
+\begin{lemma}\label{away}
+Let $\rho$ be small. If the constants of Section \ref{sec:T1} are chosen depending on $\rho$, then {\rm(\ref{turn})}, {\rm(\ref{fall})} hold on $Z_0$, {\rm(\ref{rise})} holds on $Z_0$ outside $\bigcup\mathcal C_i(\rho)$, and $|\dot f_+|\le CR$ in the cores.
+\end{lemma}
+\begin{proof}
+(\ref{G}) was used only for (\ref{B}). If $y$ is outside the balls $B(y_i,\rho)$, (\ref{B}) holds as before. Let $|y-y_i|<\rho$ in case (B). Then $R^2\le3w$ is bounded, so $|K|\le k_0R<\rho$ for small $k_0$, and $\Pi^2=W+\mathsf D+E\ge\frac12W(y_i)$. So the point is not in $|\Pi|\le\eta R$ for small $\eta$. For $\Pi>0$ it is in the core. For $\Pi<0$ (\ref{fall}) applies, whose proof does not use (\ref{G}).
+\end{proof}
+
+\noindent In a core $a>0$ for large $A$ and $h_1(\mathsf F)=1$, so $f_A=\delta\frac k2a+O(1)$. Hence with $b_A$ from (\ref{bA}) $\{H,b_A\}$ is as in Section \ref{sec:glue} up to a term $\ge-\frac CAN\sum_i\theta_{i,A}$, where $0\le\theta_{i,A}\in S(1)$ is supported in $\mathcal C_i(2\rho)\cap Z_0$ and in $\frac k2a\in J_A:=[A/\delta-C,2A/\delta+C]$. As in the proof of Lemma \ref{crit},
+\begin{equation}\label{bal}
+2\im z\norm v^2\ge-\frac CA\sum_i\ip v{\Op(N\theta_{i,A})v}-o(1)\qquad(A\to\infty).
+\end{equation}
+
+\subsection{The motion near a static shape}\label{sec:near}
+We fix $i$, write $\varpi=\varpi_i$, use normal coordinates $y$ with centre $y_i$ and $Y=(y,K)\in\R^{2n}$. Let $S$ be the Hessian of $W$ at $y_i$ with eigenvalues $s_1\le\dots\le s_n$, $s_1<0$, $s_j\ne0$. On $H=0$, $\Pi=\lambda(Y):=(|K|^2_y+W(y))^{1/2}$. Let $q_2(Y)=|K|^2+\frac12\ip y{Sy}$, so $\lambda=\varpi+q_2/2\varpi+O(|Y|^3)$, and for small $\rho_3$
+\[
+\lambda^c=\varpi+\frac{q_2}{2\varpi}+\chi\Bigl(\frac{|Y|}{\rho_3}\Bigr)\Bigl(\lambda-\varpi-\frac{q_2}{2\varpi}\Bigr).
+\]
+We use $a$ as time. The derivative along the motion of a function $b(a,Y)$ is, for $H=0$ and $|Y|\le\rho_3$,
+\begin{equation}\label{Dflow}
+\mathcal Db=\partial_ab-\partial_K\lambda^c\cdot\partial_yb+\bigl(\partial_y\lambda^c-\tfrac k2K\bigr)\cdot\partial_Kb=\dot b/2\Pi ,
+\end{equation}
+and (\ref{Dflow}) defines a flow on $\R^{2n}$, the \emph{model}. Its linear part at $Y=0$ splits into planes with the matrices $\bigl(\begin{smallmatrix}0&-1/\varpi\\s_j/2\varpi&-k/2\end{smallmatrix}\bigr)$, whose eigenvalues are
+\begin{equation}\label{ev}
+\lambda_j^\pm=-\frac k4\pm\Bigl(\frac{k^2}{16}-\frac{s_j}{2W(y_i)}\Bigr)^{1/2}.
+\end{equation}
+For $s_j<0$ one is positive and one negative, for $s_j>0$ both have negative real part. So $Y=0$ is hyperbolic with an unstable space of dimension $m\ge1$, the number of negative eigenvalues of $S$. For small $\rho_3$ the model differs from its linear part by a perturbation with compact support and small gradient. So it has global stable and unstable manifolds, which are smooth graphs with bounded derivatives. Let $(u,x)$ be linear coordinates for the unstable and the stable space, $\uh=u-h_s(x)\in\R^m$ and $\xh=x-h_u(u)\in\R^{2n-m}$, where $u=h_s(x)$ is the stable and $x=h_u(u)$ the unstable manifold. As $\uh=0$ and $\xh=0$ are invariant, there are matrices $\mathsf a,\mathsf b$ of functions with bounded derivatives with
+\begin{equation}\label{hyp}
+\mathcal D\uh=\mathsf a(Y)\,\uh,\quad\mathcal D\xh=-\mathsf b(Y)\,\xh,\qquad\tfrac12(\mathsf a+\mathsf a^T)\ge\varrho,\quad\tfrac12(\mathsf b+\mathsf b^T)\ge\varrho
+\end{equation}
+for some $\varrho>0$, if the bases are suitable. We choose them such that $u_1$ and $x_1$ are the eigenforms of the plane $(y_1,K_1)$ of $s_1$. Then $\{u_1,x_1\}\ne0$, and for small $\rho_3$
+\begin{equation}\label{br}
+|\{\uh_1,\xh_1\}|\ge c_0'>0\qquad\text{on }\R^{2n},
+\end{equation}
+with the bracket in $(y,K)$. Since the Hamiltonian part of (\ref{Dflow}) preserves $\lambda$, $\mathcal D\lambda=-\frac k2K\cdot\partial_K\lambda=-\frac k2|K|^2/\lambda$ for $|Y|\le\rho_3$. For the linear motion no orbit except $0$ stays in $K=0$. So $q_2>0$ on the stable and $q_2<0$ on the unstable space, apart from $0$, and
+\begin{equation}\label{lyap}
+c|\xh|^2-C|\uh|^2\le\lambda-\varpi\le C|\xh|^2-c|\uh|^2\qquad(|Y|\le\rho_3).
+\end{equation}
+
+\subsection{An equation of first order}
+Let $\hbar=1/l(a)$, and let $\Oph(b)$ be the Weyl quantisation of $b(y,\hbar D_y)$ on (half-densities on) $\R^n$ at fixed $a$. Let $\rho_2<\rho_3$, let $\tilde\omega\in\Cc(\{|Y|<\rho_3\})$ be $1$ for $|Y|\le\rho_2$, let $\theta_0(\Pi)$ be a cut-off function with support in $(\frac12\varpi,2\varpi)$ that is $1$ near the values of $\lambda$ on $|Y|\le\rho_3$, and let $\chi_2(a)$ be $0$ for $a\le a_*$ and $1$ for $a\ge a_*+1$. Put
+\[
+V=\Op\bigl(\chi_2(a)\,\tilde\omega(Y)\,\theta_0(\Pi)\bigr)v,\qquad w(a)=\Oph\bigl((l\lambda^+)^{1/2}\bigr)V(a),
+\]
+where $\lambda^+\ge c>0$ is a smooth function that is $\lambda$ for $|Y|\le\rho_3$ and constant for $|Y|\ge2\rho_3$.
+
+\begin{lemma}\label{first}
+{\rm(i)} $\int l^{-1}\norm{w(a)}^2da\le C\norm v^2$ and $l^{-1}\norm{w(a)}^2\to0$ for $a\to\infty$. {\rm(ii)} For $a\ge a_*+2$
+\begin{equation}\label{w}
+\partial_aw=i\bigl(l\,\Oph(\lambda^c)+\Oph(g)\bigr)w+F_1+F_2 ,
+\end{equation}
+where $l\,g(a,\cdot)$ is bounded in $\Cc(\R^{2n})$, $l^{3/2}F_2\in L^2(da\,dy)$, and $l^j\Oph(b_a)F_1\in L^2(da\,dy)$ for every $j$ and every bounded family $b_a$ in $\Cc(\{|Y|<\rho_2\})$. For such $b$
+\begin{equation}\label{heis}
+\frac d{da}\ip w{\Oph(b)w}=\ip w{\Oph(\mathcal Db)w}+r(a),\qquad\int^\infty|r|\,da<\infty .
+\end{equation}
+{\rm(iii)} Let $0\le b\in\Cc(\{|Y|<\rho_2\})$ and $\kappa(a)$ bounded with bounded derivatives, $\supp\kappa\subset[a_*+2,\infty)$. Then $\int\kappa\ip w{\Oph(b)w}da$ and $\ip v{\Op(l\lambda\,\kappa\,b\,\theta_0^2)v}$ differ by at most $C\int_{\supp\kappa+[-1,1]}\norm{v(a)}^2da$.
+\end{lemma}
+\begin{proof}
+On $\supp\tilde\omega\theta_0$ the weight $N$ is comparable with $l$, so functions of $(a,y,K)$ times $\theta_0(\Pi)$ are symbols as in Section \ref{sec:set}. $\norm{V}\le C\norm v$ and the factor $(l\lambda^+)^{1/2}$ give the integral in (i), and (iii) is the calculus, with an error in $S(1)$. We have $p^2V=(-\Delta_y+U+z)V+[\Th,\Op(\chi_2\tilde\omega\theta_0)]v$. We look for a tangential operator $B=\Oph(b_0+b_1+b_2)$ with
+\[
+(p+B)(p-B)=p^2+i\,\partial_aB-B^2=p^2+\Delta_y-U-z\qquad\text{modulo symbols in }S(l^{-1})
+\]
+for $|Y|\le\rho_3$, $\Pi$ near $\varpi$. The orders $l^2$, $l$ and $1$ give $b_0=l\lambda^+$, $b_1=i\,\partial_a b_0/2b_0\in S(1)$, where $\partial_a$ is taken at fixed $(y,q)$, and $b_2\in S(l^{-1})$. The operator $p+B$ is elliptic there, with symbol at least $cl$. With a parametrix, $(p-B)V=\Op(e_1)v+\Op(e_2)v$, where $e_2\in S(l^{-2})$ and $e_1\in S(1)$ has its support where $(\chi_2,\tilde\omega,\theta_0)$ is not constant. Conjugation with $\Oph((l\lambda^+)^{1/2})$ cancels $b_1$: the derivative of this factor is $\partial_ab_0/2b_0$ times it, and it commutes with $\Oph(b_0)$ up to $O(l^{-2})$. This gives (\ref{w}) with $\lambda^+$ in place of $\lambda^c$, $F_1=\Op(l^{1/2}e_1')v$, $F_2=\Op(l^{-3/2}e_2')v$. Replacing $\lambda^+$ by $\lambda^c$ changes $F_1$ by terms that are $O(l^{-\infty})$, since $w$ is concentrated in $|Y|<\rho_3$. For $b$ supported in $|Y|<\rho_2$, $\Oph(b)F_1$ sees $e_1'$ only where $\theta_0$ is not constant. There $|H|\ge cN^2$, and from $(\Th-z)v=0$ one finds $\Op(e)v=\Op(e')v$ with $e'\in S(l^{-1}e)$, and by iteration any power of $l^{-1}$. This is (ii). In (\ref{heis}) the commutator with $l\Oph(\lambda^c)$ is $\Oph(\mathcal Db)$ up to terms of third order, $O(l\hbar^3)$; the term with $K\cdot\partial_K$ comes from $\partial_a\hbar$. The other terms are at most $Cl^{-1}\norm w^2+C\norm{\Oph(b)w}(\norm{F_2}+\dots)$, which is integrable. Finally $\norm{F_1}^2+\norm{F_2}^2+\norm{w}^2$ has over an interval $I$ of length one the integral at most $Cl\int_{I+[-1,1]}\norm v^2da$, so by (\ref{w}) $\norm{w(a)}^2=o(l)$.
+\end{proof}
+\noindent By (i) the errors $Cl^{-1}\norm w^2$ in the sharp G{\aa}rding inequality for $\ip w{\Oph(b)w}$, $b\ge0$, tend to $0$ and are integrable in $a$.
+
+\subsection{What enters}\label{sec:in}
+Let $\rho_0$ be small compared with $\rho_2$, then $\epsilon$ small compared with $\rho_0^2$ and so small that $\varpi_j>\varpi_i+6\epsilon$ if $\varpi_j>\varpi_i$, then the size $\rho$ of the cores small compared with $\epsilon$. Let $\kappa_1(y)$ be smooth, $0$ if $|y-y_j|\le\frac12\rho$ for some $j$ and $1$ if $|y-y_j|\ge\rho$ for all $j$, and
+\[
+\Lf=\Pi-\nu_1\kappa_1\phi,\qquad\phi=\ip{\nabla W}K/(wR).
+\]
+
+\begin{lemma}\label{Lyap}
+For given $C_0$ and small $\nu_1$, where $H=0$ and $\frac\eta3R\le\Pi\le C_0$ we have $\dot\Lf\le0$, and $\dot\Lf\le-c<0$ outside $\bigcup\mathcal C_j(\rho)$.
+\end{lemma}
+\begin{proof}
+$R$ is bounded there. For $H=0$ and without $W_j$ (\ref{mot}) and (\ref{phd}) give $\dot\Pi=-k|K|^2$, $|\phi|\le C|K|$ and
+\[
+\dot\Lf\le-k|K|^2-\nu_1\kappa_1\Bigl(\frac{|\nabla W|^2}{wR}-C|K|\Bigr)+\nu_1C_\rho|K|^2 .
+\]
+Let $k_1>0$ be small. If $|K|\ge k_1$, the first term dominates for small $\nu_1$. If $|K|\le k_1$, then $W=\Pi^2-|K|^2\ge-\varepsilon w$, and on $\supp\kappa_1$ (\ref{G}) gives $|\nabla W|^2/wR\ge c_2$, so the bracket is at least $\frac12c_2$ for small $k_1$. Outside the cores $|K|\ge\rho$ or $\kappa_1=1$.
+\end{proof}
+
+Let $\eta_1$ be smooth and nondecreasing, $0$ on $(-\infty,\varpi+\epsilon]$ and $1$ on $[\varpi+2\epsilon,\infty)$. On the shell $\Lf$ is a function $\Lf_0(Y)=\lambda-\nu_1\kappa_1\phi$, and $|\nu_1\phi|$ is small compared with $\epsilon$. For $|Y|<\rho_2$ let
+\begin{equation}\label{om}
+\omega=\bigl(1-\eta_1(\Lf_0)\bigr)\,\chi(|\uh|/\rho_0) .
+\end{equation}
+By (\ref{lyap}) $|\xh|^2\le C(\epsilon+\rho_0^2)$ on its support, so $\omega\in\Cc(\{|Y|<\rho_2\})$, and $\omega=1$ on the core. By (\ref{hyp}) $|\uh|$ grows where $\chi'(|\uh|/\rho_0)\ne0$. So
+\begin{equation}\label{inout}
+\mathcal D\omega=\ein-\eout,\qquad\ein=-\eta_1'(\Lf_0)\,\mathcal D\Lf_0\,\chi(|\uh|/\rho_0)\ge0,\quad\eout\ge0,\qquad|\xh|\ge c_3>0\text{ on }\supp\ein ,
+\end{equation}
+the last by (\ref{lyap}). Let $g_i(a)=\ip w{\Oph(\omega)w}$ with $w$, $\omega$ that belong to $y_i$.
+
+\begin{lemma}\label{enter}
+Suppose that $g_j(a)\to0$ as $a\to\infty$ for every $j$ with $\varpi_j>\varpi_i$. Then
+\[
+\int_{a_1}^\infty\ip w{\Oph(\ein)w}\,da\to0\qquad(a_1\to\infty).
+\]
+\end{lemma}
+\begin{proof}
+Let $f^p=\log m+g_0(-\xi)$. By reversal of time (\ref{fall}) says that $f^p$ does not decrease along the motion where $\Pi\ge\frac\eta4R$. Let $\eta_0$ be as in Section \ref{sec:T2}, $\bar\chi=1-\eta_0$, and let $h_2$ be smooth and nondecreasing, $0$ on $(-\infty,\frac12\eta]$, $1$ on $[\frac34\eta,\infty)$. For large $j_1$, $k_2$ put
+\[
+B=\st(N/C_1)\,\psi(H/N^2)\ \bar\chi(f^p-k_2)\ \eta_0(f_+-j_1)\ \eta_1(\Lf)\ h_2(\mathsf F).
+\]
+On $\supp B$ we have $\Pi\ge0.49\,\eta R$ and $N\le Ce^{k_2}$. Where $\eta_1'(\Lf)\ne0$, $\Pi$ and hence $R$ is bounded. So $B\in S(1)$ uniformly in $j_1,k_2$. On $H=0$ each of the last four factors does not increase along the motion: the first by the choice of $f^p$; $h_2(\mathsf F)$ by (\ref{turn}); $\eta_1(\Lf)$ by Lemma \ref{Lyap}; and $\eta_0(f_+-j_1)$ by Lemma \ref{away} outside the cores. The cores $\mathcal C_j$ with $\varpi_j\le\varpi_i$ do not meet $\supp\eta_1(\Lf)$, since $\Lf\le\varpi_j+\frac12\epsilon$ there. In the others $\Lf>\varpi_i+2\epsilon$. So
+\[
+\{H,B\}=-Ne_B+Ns_B+c_BH+d_B,\qquad e_B,s_B\ge0,
+\]
+$e_B,s_B,d_B\in S(1)$, $c_B\in S(N^{-1})$, all uniformly, where $s_B$ has its support in the cores $\mathcal C_j(2\rho)$ with $\varpi_j>\varpi_i$ and in $j_1\le f_+\le j_1+1$, and $d_B$ has its support in $N\le 2C_1$. (Off the shell the inequalities (\ref{turn}), (\ref{fall}), (\ref{rise}) hold on $Z_0$, and in $\dot\Lf$ the terms with $E$ give a multiple $O(l^{-1})$ of $H$.) By (\ref{comm}), Lemma \ref{calc} and $\Th v=zv$
+\[
+\ip v{\Op(Ne_B)v}\le2|\im z|\,\ip v{\Op(B)v}+\ip v{\Op(Ns_B)v}+o(1)\qquad(j_1\to\infty),
+\]
+uniformly in $k_2$, because all symbols are supported in $f_+\ge j_1$, that is, $\log N-(1-\delta)\frac k2a\ge j_1-C$, and this set leaves every compact set; for the same reason the first term on the right is $o(1)$. In the core $\mathcal C_j$, $f_+=\delta\frac k2a+O(1)$; so by Lemma \ref{first} (iii) the second term is at most $C\sup g_j+o(1)$ with the supremum over $a\ge cj_1$, and it tends to $0$. For $|Y|<\rho_2$, $\Pi$ near $\varpi$, small $H/N^2$, $\delta\frac k2a\ge j_1+C$ and $N\le e^{k_2-C}$ we have $Ne_B\ge cl\,\ein$ at $H=0$. Off the shell each side differs from its value at $H=0$ by $H$ times a symbol in $S(N^{-1})$; by $\Th v=zv$ such terms contribute only $o(1)$, as for $c_B$ above, and the same holds for the bound of $s_B$. We use Lemma \ref{first} (iii) once more and let $k_2\to\infty$.
+\end{proof}
+
+\subsection{The limit of the flux}
+We proceed by induction on the levels, from the highest $\varpi_i$ down, and assume $g_j\to0$ for $\varpi_j>\varpi_i$. Let $\omega_1=\omega$, and let $\omega_2$, $\omega_3$ be defined like $\omega$ with $(\epsilon,2\epsilon;\rho_0)$ replaced by $(2\epsilon,3\epsilon;2\rho_0)$ and $(3\epsilon,4\epsilon;4\rho_0)$. Then $\omega_2=1$ on $\supp\omega_1$, $\omega_3=1$ on $\supp\omega_2$, and (\ref{inout}) and Lemma \ref{enter} hold for all three.
+
+\begin{lemma}\label{conc}
+$\ip w{\Oph(\omega_m)w}$, $m=1,2,3$, have a common limit $g_\infty\ge0$ for $a\to\infty$, and for every $c>0$
+\[
+\ip w{\Oph\bigl(\omega_3(1-\chi(|Y|/c))\bigr)w}\to0 .
+\]
+\end{lemma}
+\begin{proof}
+By (\ref{heis}), (\ref{inout}), Lemma \ref{enter} and the sharp G{\aa}rding inequality $g_{(m)}=\ip w{\Oph(\omega_m)w}$ is a nonincreasing function plus a function that converges, and it is bounded below by $-o(1)$. So it converges. Let $0<\varrho'<\varrho$, and let $\zeta_1=1-\chi$. For $T$ so large that $ce^{\varrho'T}$ exceeds $|\xh|$ on $\supp\omega_3$ consider $b_\tau=\omega_3\,\zeta_1(|\xh|e^{\varrho'(\tau-a)}/c)$, $a-T\le\tau\le a$. By (\ref{hyp}) $\mathcal Db_\tau\le e_{{\rm in},3}$, and $b_{a-T}=0$. So $\ip w{\Oph(b_a)w}(a)\le\int_{a-T}^a\ip w{\Oph(e_{{\rm in},3})w}+o(1)\to0$. In the same way let $b_\tau=\omega_3\,\chi(|\uh|e^{-\varrho'(\tau-a)}/c)$ for $a\le\tau\le a+T$. Then $\mathcal Db_\tau\le e_{{\rm in},3}$ and $b_{a+T}=\omega_3$, so $\ip w{\Oph(b_a)w}(a)\ge g_{(3)}(a+T)-o(1)$. Hence the part of $\omega_3$ with $|\uh|\ge2c$ has the expectation at most $g_{(3)}(a)-g_{(3)}(a+T)+o(1)\to0$. This proves the second statement, and with it the limits agree, since $\omega_1=1$ near $0$.
+\end{proof}
+
+\subsection{Comparison with the model}
+Let $\psi$ be the solution of $\partial_a\psi=i(l\Oph(\lambda^c)+\Oph(g))\psi$ for $a\ge a_1$ with $\psi(a_1)=\Oph(\omega_2)w(a_1)$. (After the unitary dilation $y\mapsto l^{-1/2}y$ the quadratic part of $l\Oph(\lambda^c)$ does not depend on $a$, and the rest is a bounded operator; so $\psi$ exists, and it stays in the domains of the harmonic oscillator that are used below.) Since $\Oph(g)=O(l^{-1})$, $\norm{\psi(a)}^2=\norm{\psi(a_1)}^2(1+O(l(a_1)^{-1}))$. For functions $b$ on $\R^{2n}$ with bounded derivatives (\ref{heis}) holds for $\psi$ with $r=O(l^{-1})\norm\psi^2$, because the commutator with the quadratic part is exact. From now on $o(1)$ refers to $a_1\to\infty$ and is uniform in $a_2\ge a_1$, if $a_2\le Ca_1$.
+
+\begin{lemma}\label{comp}
+$\norm{\psi(a_2)}^2\to g_\infty$, and $\norm{(1-\Oph(\chi(|Y|/c)))\psi(a_2)}\to0$ for every $c>0$.
+\end{lemma}
+\begin{proof}
+(1) Let $\beta_1(|\xh|)$ be nondecreasing, $0$ for $|\xh|\le\frac12c_3$, constant for large $|\xh|$, and with $\beta_1'>0$ at the values that $|\xh|$ takes on $\supp\ein$. By (\ref{hyp}) $-\mathcal D\beta_1\ge c\,\ein$. So $\int_{a_1}^{a_2}\ip\psi{\Oph(\ein)\psi}da\le C\ip\psi{\Oph(\beta_1)\psi}(a_1)+C(1+a_2)l(a_1)^{-1}=o(1)$ by Lemma \ref{conc}.
+
+(2) Let $d=w-\psi$. For $b\in\Cc(\{|Y|<\rho_2\})$ (\ref{heis}) holds for $d$ too. So $\frac d{da}\ip d{\Oph(\omega_1)d}\le\ip d{\Oph(\ein)d}+r\le2\ip w{\Oph(\ein)w}+2\ip\psi{\Oph(\ein)\psi}+r$ with other integrable errors. At $a_1$ the left-hand form is $o(1)$, because $\omega_1(1-\omega_2)=0$. So $\ip d{\Oph(\omega_1)d}(a_2)=o(1)$.
+
+(3) Let $\chi_c=\chi(|Y|/c)$ with small $c$. The square roots of nonnegative forms satisfy the triangle inequality. So by (2) and Lemma \ref{conc} $\ip\psi{\Oph(\omega_1\chi_c)\psi}(a_2)\to g_\infty$. On the other hand $\omega_2^2\le\omega_3$ gives $\norm{\psi(a_2)}^2\le\ip w{\Oph(\omega_3)w}(a_1)+o(1)\to g_\infty$. As $(1-\chi_c)^2\le1-\omega_1\chi_c$, $\norm{(1-\Oph(\chi_c))\psi}^2\le\norm\psi^2-\ip\psi{\Oph(\omega_1\chi_c)\psi}+o(1)\to0$.
+\end{proof}
+
+\subsection{The uncertainty relation}\label{sec:unc}
+Let $A_j=\Oph(\uh_j)$, $j\le m$, $X_j=\Oph(\xh_j)$, $\Ac=\sum A_j^2$, $\mathcal X=\sum X_j^2$. These are functions of $a$. For an operator $B(a)$ let $\mathcal DB=\partial_aB+i[B,l\Oph(\lambda^c)+\Oph(\re g)]$.
+
+\begin{lemma}\label{grow}
+For large $a$, as quadratic forms,
+\[
+\mathcal D\Ac\ge\varrho\,\Ac-Cl^{-2},\qquad\mathcal D\mathcal X\le-\varrho\,\mathcal X+Cl^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+The functions $\uh_j$ and $\lambda^c$ are polynomials of degree $1$ and $2$ up to functions with bounded derivatives. So by (\ref{hyp})
+\[
+\mathcal DA_j=\Oph(\mathcal D\uh_j)+O(l\hbar^3)+O(\hbar l^{-1})=\tfrac12\sum_i\bigl(\Oph(\mathsf a_{ji})A_i+A_i\Oph(\mathsf a_{ji})\bigr)+O(l^{-2}),
+\]
+the errors being bounded operators. Since $[A_i,\Oph(\mathsf a_{ji})]=O(\hbar)$,
+\[
+\mathcal D\Ac=\sum_j\bigl(A_j\,\mathcal DA_j+(\mathcal DA_j)A_j\bigr)=2\sum_{ij}A_j\Oph(\mathsf a^{\rm s}_{ji})A_i+\sum_j(A_jB_j+B_j^*A_j),\qquad\norm{B_j}\le Cl^{-1},
+\]
+with the symmetric part $\mathsf a^{\rm s}$. By the sharp G{\aa}rding inequality for matrices the first sum is at least $2(\varrho-Cl^{-1})\Ac$, and the second is at least $-\frac12\varrho\Ac-Cl^{-2}$. The proof for $\mathcal X$ is the same.
+\end{proof}
+\noindent The point of this lemma is that the error $l^{-2}$ is small compared with $\Ac$ as soon as $\Ac$ is large compared with $\hbar^2$. So $\uh$ can be followed far below the scale $\hbar^{1/2}$, at which symbols of $Y$ lose their meaning.
+
+Now let $r=r(a)>0$ with $r'\le\frac12\varrho r$, and $\mathsf S=(\Ac+r^2)^{-1}$. Then
+\begin{align}\nonumber
+\frac d{da}\ip\psi{r^2\mathsf S\psi}&\le\ip{\mathsf S\psi}{\bigl(2rr'\Ac-r^2\mathcal D\Ac\bigr)\mathsf S\psi}+Cl^{-1}\norm\psi^2\\\label{res}
+&\le Cr^2l^{-2}\norm{\mathsf S\psi}^2+Cl^{-1}\norm\psi^2\le C\bigl((lr)^{-2}+l^{-1}\bigr)\norm\psi^2 .
+\end{align}
+Let $a_0=2a_1$, $0<\epsilon_1<\min(\frac14,\frac\varrho{4k})$, and $r(a)=l(a_0)^{-1+\epsilon_1}e^{\varrho(a-a_0)/2}$ up to the value $a_2$ with $r(a_2)=1$, that is, $a_2=a_0\bigl(1+(1-\epsilon_1)k/\varrho\bigr)$. For $a\ge a_0$ the product $lr$ grows exponentially from $l(a_0)^{\epsilon_1}$. So the integral of (\ref{res}) over $[a_0,a_2]$ is $o(1)$. At $a_2$ we have $1-r^2\mathsf S=\Ac(\Ac+1)^{-1}$, and by Lemma \ref{comp}
+\[
+\ip\psi{\Ac(\Ac+1)^{-1}\psi}(a_2)\le2\sum_j\norm{A_j\Oph(\chi_c)\psi}^2+2\norm{(1-\Oph(\chi_c))\psi}^2\le Cc^2+o(1)
+\]
+for every $c$, so this is $o(1)$. Since $\norm{\psi(a_2)}^2=\norm{\psi(a_0)}^2+o(1)$, we get at $a_0$
+\begin{equation}\label{thin}
+\ip\psi{\Ac\,\mathsf S\,\psi}(a_0)=\norm{\psi(a_0)}^2-\ip\psi{r^2\mathsf S\psi}(a_0)=o(1),\qquad r=r(a_0)=l(a_0)^{-1+\epsilon_1}.
+\end{equation}
+In words: almost everything that is still near the static shape at $a_2$ was at $a_0$ in the strip $|\uh|\le\hbar^{1-\epsilon_1}$. On the other hand Lemma \ref{grow} gives $\ip\psi{\mathcal X\psi}(a_0)\le C(e^{-\varrho a_1}+l(a_1)^{-2})$, because $\ip\psi{\mathcal X\psi}$ is bounded at $a_1$. So with $Q=X_1$ at $a_0$ and $r/\hbar=l(a_0)^{\epsilon_1}=e^{\epsilon_1ka_1}$
+\begin{equation}\label{Q}
+r\,\norm{Q\psi(a_0)}=o(\hbar)\qquad(\hbar=1/l(a_0)).
+\end{equation}
+
+Everything is now at $a_0$. Let $\psi_1=r^2\mathsf S\psi$. By (\ref{thin}) $\norm{A_1\psi_1}^2\le\ip\psi{r^4\mathsf S\Ac\mathsf S\psi}\le r^2\ip\psi{\Ac\mathsf S\psi}=o(r^2)$. Moreover $[Q,\mathsf S]=-\mathsf S[Q,\Ac]\mathsf S$, $\norm{[Q,A_j]}\le C\hbar$, $\norm{A_j\mathsf S}\le(2r)^{-1}$ and $\norm{\mathsf S}\le r^{-2}$, so
+\[
+\norm{Q\psi_1}\le\norm{Q\psi}+r^2\norm{[Q,\mathsf S]\psi}\le\norm{Q\psi}+C\hbar/r .
+\]
+The commutator $i[A_1,Q]$ is $\pm\hbar\Oph(\{\uh_1,\xh_1\})+O(\hbar^3)$. By (\ref{br}) and Heisenberg's argument
+\[
+\tfrac12c_0'\hbar\norm{\psi_1}^2\le|\ip{\psi_1}{[A_1,Q]\psi_1}|\le2\norm{A_1\psi_1}\norm{Q\psi_1}\le o(r)\bigl(\norm{Q\psi}+C\hbar/r\bigr)=o(\hbar).
+\]
+So $\psi_1\to0$. But $\norm{\psi_1}\norm\psi\ge\ip\psi{r^2\mathsf S\psi}=\norm\psi^2-o(1)$, hence $\norm{\psi(a_0)}\to0$, and $g_\infty=0$ by Lemma \ref{comp}. This is $g_i(a)\to0$, and the induction is complete.
+
+\subsection{End of the proof}
+All $g_i(a)$ tend to $0$. By Lemma \ref{first} (iii) and since $\omega=1$ on $\mathcal C_i(2\rho)$, the sum in (\ref{bal}) is at most $\frac CA\sum_i\int_{J_A}g_i\,da+o(1)$ with an interval $J_A$ of length $O(A)$ that moves to infinity. So it tends to $0$, and (\ref{bal}) gives $2\im z\norm v^2\ge0$, $v=0$.
+
+\emph{Classical universes.} Let $H\ge0$. As in Section \ref{sec:cl}, an orbit with $\Pi\le0$ at some time exists for all later times, and an orbit with $\Pi>0$ and bounded $a$ exists for all times, because $R$ is bounded in the cores and $f_+$ falls outside. Let $\Pi>0$ always and $a\to\infty$. Then $N\to\infty$, the orbit ends in $Z_0$, and by (\ref{turn}) in $\Pi\ge\frac\eta4R\ge c$. So $E$ decays exponentially in $\tau$, and by Lemma \ref{Lyap}, up to terms of size $E$, the time $\tau$ spent outside the cores is finite, for every size $\rho$ of the cores. Therefore the orbit converges to one point $(y,K)=(y_i,0)$. The motion of $(y,K,E)$ is autonomous, and $(y_i,0,0)$ is a hyperbolic rest point, whose stable manifold has the codimension $m\ge1$. So the orbits that converge to it form a countable union of images, under the flow, of sets of measure zero. They reach $a=\infty$ in finite clock time, since $a'=2l\Pi$. This proves Theorem \ref{T3}.\qed
+
+\begin{proof}[Proof of Corollary \ref{C4}]
+If (ii) holds, every critical point with $W\ge0$ has a negative direction, and Theorem \ref{T3} (or \ref{T1}, if there is no such point) gives (i) and (iii). If $W$ has a local minimum $y_0$ with $W(y_0)>0$, it is nondegenerate, and Theorem \ref{T2} applies with a small ball $O$ around $y_0$. Both indices are infinite, and an open set of universes with $H>0$ reaches infinite volume in finite clock time.
+\end{proof}
+\begin{remark}
+A direction of $\R^n$ on which $U$ does not depend makes static shapes degenerate, but after a Fourier transform in it $\Th$ becomes a family of operators $\Th'-\eta^2$, $\eta\in\R$, in the other variables, and $\Th$ has exactly one extension if $\Th'$ has \cite[Remark 4]{C3}. In particular further free scalar fields and moduli change nothing.
+\end{remark}
+\begin{remark}
+A packet that starts at log-volume $a_1$ at an unstable shape with the rate $\lambda_1^+$ from (\ref{ev}), as narrow as $\hbar$ allows, has at $ma_1$ a width of the order $\exp\bigl((m-1)\lambda_1^+a_1-\frac k4a_1\bigr)$ by the linear motion. So it leaves only when the logarithm of the volume has grown by a factor larger than $1+k/4\lambda_1^+$. The program described at the end of the paper confirms this law; the proof does not use it.
+\end{remark}
+
+\section{Homogeneous spaces}\label{sec:GH}
+\subsection{Products: proof of Theorem \ref{T6}}
+By (\ref{con}) a curved factor of dimension $d_j$ with $x_a=\bar x_j$ in it gives a term $\mp b_je^{w_j}$ in $U$, $b_j>0$, with the upper sign for spheres and $w_j=2(\sigma-\bar x_j)$. For covectors on the space of equal logarithms in each factor (\ref{ip}) gives \cite[Table 2]{C5}
+\begin{equation}\label{gram}
+\ip{w_i}{w_j}=4\Bigl(1-\frac{\delta_{ij}}{d_j}\Bigr).
+\end{equation}
+Let $D_0$ be the sum of the $d_j$ over the curved factors. The covector $\sum(d_j/D_0)w_j$ has the product $4(1-1/D_0)>0$ with every $w_j$ and with itself. We take the $a$-axis along it. Then $w_j=ka+o_j\cdot y$ for all $j$, with $k^2=4(1-1/D_0)$. The $w_j$ are linearly independent, so the only linear relation between the $o_j$, up to a factor, is $\sum d_jo_j=0$. Thus
+\[
+U=e^{ka}W,\qquad W=\sum_{\rm hyp.}b_je^{o_j\cdot y}-\sum_{\rm sph.}b_je^{o_j\cdot y}=W_1-T .
+\]
+The torus adds variables $y$ on which $W$ does not depend. Since $\sum d_jo_j=0$, $w=W_1+T\ge c_0>0$.
+
+\emph{At least one sphere.} We check the assumptions of Theorem \ref{T1}. The derivatives of sums of exponentials are bounded by the sums. Let $s_j$ be the shares of the spheres in $T$, $\sum s_j=1$. The covector $L=\sum s_jw_j=k\,da+\nabla T/T$ has the norm $4(1-\sum s_j^2/d_j)\ge2$. So $|\nabla T|^2/T^2=k^2-\ip LL\le k^2-2=\gamma^2k^2$ with $\gamma^2=1-2/k^2<1$. For (\ref{G}) suppose that $|\nabla W|\le\varepsilon_\nu w$, $W\ge-\varepsilon_\nu w$ at $y_\nu$, $\varepsilon_\nu\to0$. For a subsequence the shares $s_j$ of all curved factors in $w$ converge, and $\sum\pm s_jo_j=0$ in the limit, with $-$ for spheres. So $\pm s_j=\theta d_j$ with one number $\theta$. If there are spheres and hyperbolic factors, both signs occur, so $\theta=0$, but $\sum s_j=1$. If there are only spheres, $W=-w$. Both are contradictions.
+
+\emph{No sphere.} If space is flat, $\Th=p^2-|q|^2$ has one extension. Otherwise $W$ is a sum of positive exponentials with $\inf W>0$, and Theorem \ref{T5} (b) with $\kappa=0$ applies: the indices are infinite, or $(1,1)$ if there is only one variable, that is, for a single hyperbolic factor.\qed
+
+\subsection{Compact homogeneous spaces: proof of Theorem \ref{T7}}\label{sec:GHp}
+\emph{Data.} The centre of $\gl$ is fixed by $\hh$, so by assumption it lies in $\hh$, and since $G/H$ is almost effective it is $0$. So $\gl$ is semisimple. Let $Q=-B$ be the negative of the Killing form, $\mm=\hh^\perp$, $g$ an $\operatorname{Ad}(H)$-invariant inner product on $\mm$, and $e_1,\dots,e_d$ a $Q$-orthonormal basis of $\mm$ with $g(e_i,e_j)=x_i\delta_{ij}$. The scalar curvature is \cite[7.39]{Bes}
+\begin{equation}\label{S}
+S=\frac12\sum_i\frac1{x_i}-\frac14\sum_{ijk}c_{ijk}\frac{x_k}{x_ix_j},\qquad c_{ijk}=Q([e_i,e_j],e_k)^2 .
+\end{equation}
+The metrics with $\det g=1$ form a manifold $M$. It is the symmetric space of the centraliser of $\operatorname{Ad}(H)$ in $SL(\mm)$, homogeneous and hence of bounded geometry. The kinetic form of gravity on invariant metrics is that of $\R\times M$, with $k^2=4(d-1)/d$ in the units of (\ref{con}). The momentum constraint is an $\hh$-invariant covector on $\mm$ and vanishes. So up to a common positive factor, which we drop, $W=-S$ on $M$, $W=W_1-T$ with
+\[
+W_1=\frac14\sum c_{ijk}\frac{x_k}{x_ix_j},\qquad T=\frac12\sum\frac1{x_i}.
+\]
+
+\emph{(\ref{H}).} $T$ and $W_1$ are squared $g$-norms of a fixed tensor on which the isometry group of $M$ acts linearly. So their derivatives of all orders are bounded by $C_jT$ and $C_jW_1$. $T\ge\frac d2$ on $M$. Let $\varrho_0$ be the matrix $\operatorname{diag}(1/x_i)/\sum(1/x_l)$, with trace $1$. In logarithms of scale factors, $x_i=e^{2X_i}$, the covector of $\log(e^{ka}T)$ is $L=2(1-\varrho_0)$, and by (\ref{ip})
+\begin{equation}\label{LL}
+\ip LL=4\Bigl[\frac{(d-1)^2}{d-1}-(d-2+\tr\varrho_0^2)\Bigr]=4(1-\tr\varrho_0^2).
+\end{equation}
+Each eigenspace of $\varrho_0$ is $\hh$-invariant without fixed vectors, so its dimension is at least $2$, and $\tr\varrho_0^2\le\frac12$. Hence $|\nabla T|^2/T^2=k^2-\ip LL\le k^2-2$, and $\gamma^2=\frac{d-2}{2(d-1)}<\frac12$ is allowed. (For $S^3$ as a group $\tr\varrho_0^2$ can approach $1$: the walls become lightlike.)
+
+\emph{(\ref{G}).} Suppose there are $g_\nu\in M$ and $\varepsilon_\nu\to0$ with $|\nabla W|\le\varepsilon_\nu w$ and $W\ge-\varepsilon_\nu w$. We pass to subsequences: the bases $e_i$ and the $c_{ijk}$ converge, the pattern of equal eigenvalues is constant, and with $u_i=\log x_i+\log w$ the shares
+\[
+T_{ij;k}=\frac{c_{ijk}}4\frac{x_k}{x_ix_jw}=\frac{c_{ijk}}4e^{u_k-u_i-u_j},\qquad n_i=\frac1{2x_iw}=\tfrac12e^{-u_i}
+\]
+converge, with $\sum T_{ij;k}+\sum n_i=1$ and $\lim W/w=\sum T_{ij;k}-\sum n_i\ge0$. From here on $T_{ij;k}$, $n_i$ denote the limits. The $u_i$ are bounded below, $n_i>0$ if and only if $u_i$ is bounded, and $u_k-u_i-u_j$ is bounded below if $T_{ij;k}>0$. Call $v\in\R^d$ admissible if it is constant on the eigenspaces of $g_\nu$. Then $\dot x_i=v_ix_i$ is a direction of invariant metrics, and since the gradient on $M$ is $o(w)$, there is a number $\theta$ with
+\begin{equation}\label{lag}
+\sum T_{ij;k}(v_k-v_i-v_j)+\sum n_iv_i=\theta\sum v_i\qquad\text{for all admissible }v.
+\end{equation}
+With $v=(1,\dots,1)$ we get $\theta d=-\lim W/w\le0$.
+
+For a subsequence $u=\sum_rt_rU^r+O(1)$ with fixed admissible vectors $U^r$ and $t_1\gg t_2\gg\dots\to\infty$. For small $\eta>0$ outside a finite set the vector $\mathsf E=\sum_r\eta^{r-1}U^r$ satisfies: $\mathsf E_i\ge0$, with $\mathsf E_i=0$ if and only if $u_i$ is bounded; and if $T_{ij;k}>0$, then $\mathsf E_k-\mathsf E_i-\mathsf E_j\ge0$, with equality if and only if $u_k-u_i-u_j$ is bounded. Let $I_0$ be the set of $i$ with bounded $u_i$ and $J$ its complement.
+
+$I_0\ne\emptyset$: otherwise all $n_i=0$, $\sum T_{ij;k}=1$, $\theta=-1/d$, and (\ref{lag}) with $v=\mathsf E$ says $0\le\sum T_{ij;k}(\mathsf E_k-\mathsf E_i-\mathsf E_j)=-\frac1d\sum\mathsf E_i<0$.
+
+Let $J\ne\emptyset$. Then (\ref{lag}) with $v=\mathsf E$ says $0\le\sum T_{ij;k}(\mathsf E_k-\mathsf E_i-\mathsf E_j)=\theta\sum\mathsf E_i\le0$. So $\theta=0$, $\lim W/w=0$, and $T_{ij;k}>0$ only if $u_k-u_i-u_j$ is bounded; then also $\lim c_{ijk}>0$, and $\mathsf E_k=\mathsf E_i+\mathsf E_j$. Such $(i,j;k)$ have all indices in $I_0$, or $k$ and exactly one of $i,j$ in $J$, or all in $J$. In (\ref{lag}) with $v=1_J$ these contribute $0$, $0$, $-T_{ij;k}$. So those with all indices in $J$ do not occur. For $i,j\in I_0$, $k\in J$ we have $c_{ijk}\le4e^{-(u_k-u_i-u_j)}\to0$. Hence in the limit $\kk=\hh+\spn\{e_i:i\in I_0\}$ is a subalgebra, and the span of the $e_i$, $i\in J$, is invariant under $\operatorname{ad}e_j$, $j\in I_0$. Let $K_0$ be the corresponding group, $\bar x_i=\lim e^{u_i}$ for $i\in I_0$, and $r_{ki}=\lim x_k/x_i$ for the pairs $i,k\in J$ that occur. For $j\in I_0$
+\[
+1=-B(e_j,e_j)=-B_{\kk}(e_j,e_j)+\sum_{i,k\in J}c_{jik} .
+\]
+We insert this in $\sum n_j$ and use (\ref{S}) for $K_0/H$ with the metric $\bar x$:
+\begin{equation}\label{limW}
+0=\lim\frac Ww=-S_{K_0/H}(\bar x)+\sum_{j\in I_0}\frac1{\bar x_j}\sum_{i,k\in J}\frac{c_{ijk}}2\Bigl[\frac{r_{ki}+r_{ik}}2-1\Bigr].
+\end{equation}
+Let $v_i$ be the limit of $u_i-u_{i_0}$ in each class of indices in $J$ with bounded differences, $i_0$ a fixed member of the class, and $v_i=0$ on $I_0$. This is admissible, and (\ref{lag}) gives $\sum_j\bar x_j^{-1}\sum c_{ijk}(r_{ki}-r_{ik})\log r_{ki}=0$ up to a positive factor. All terms are nonnegative, so $r_{ki}=1$ where $c_{ijk}>0$, the last sum in (\ref{limW}) is $0$, and $S_{K_0/H}(\bar x)=0$.
+
+If $J=\emptyset$, the $u_i$ and, since $\sum\log x_i=0$, also $w$ are bounded, and a limit $\bar x$ of $g_\nu$ is a critical point of $S$ on $M$ with $S\le0$. Put $K_0=G$.
+
+\emph{Bochner's argument.} Let $X_\alpha$ be a $Q$-orthonormal basis of $\kk$ and $X_\alpha^*$ the corresponding Killing fields on $K_0/H$ with the metric $\bar x$. The function $\sum|X_\alpha^*|^2$ is invariant, hence constant, and Bochner's formula gives $\sum|\nabla X_\alpha^*|^2=\sum\Ric(X_\alpha^*,X_\alpha^*)$. (All this is local, so $K_0$ need not be closed in $G$.) At the base point the right-hand side is $\sum_{i\in I_0}\Ric(e_i,e_i)$. For homogeneous metrics of unimodular groups the derivative of $S$ in the direction $h$ is $-\ip{\Ric}h$; so $\sum\Ric(e_i,e_i)$ is the derivative of $-S$ in the direction $\dot x_i=\bar x_i^2$, that is, $v_i=\bar x_i$ on $I_0$. If $J\ne\emptyset$, extend $v$ by $0$ to $J$; by (\ref{lag}) with $\theta=0$ the derivative of the right-hand side of (\ref{limW}) vanishes, and the bracketed sums do not contribute, since they are $0$. If $J=\emptyset$, the metric is Einstein and the sum is $\frac Sd\sum\bar x_i\le0$. In both cases all $X_\alpha^*$ are parallel. So $[X_\alpha^*,X_\beta^*]=0$, $[\kk,\kk]$ acts trivially and lies in $\hh$. Then $[\hh,e_i]\subset\hh\cap\mm=0$ for $i\in I_0$, and $e_i$ is a nonzero vector fixed by $\hh$. This contradicts the assumption. So (\ref{G}) holds, and Theorem \ref{T1} gives Theorem \ref{T7}.\qed
+
+\subsection{Waves and fluxes: proof of Theorem \ref{T8} and Corollary \ref{C9}}
+The maps (\ref{wave}) are equivariant, because $G$ acts on the hyperbolic space through the orthogonal representation $V_j$. Fields that are invariant under a compact group solve the field equations if they solve the reduced ones (Richard Palais \cite{Pa}). For fixed $j$ the invariant maps form the geodesic with parameter $h_j$, the fixed set of $H$; so the kinetic term is $\dot h_j^2$. The momentum constraint is an $\hh$-invariant covector, hence $0$. The gradient energy is $\sinh^2(h_j/c_j)$ times a squared $g$-norm $A_j(g)=\sum_i|\rho_j(e_i)Y_j|^2/x_i$ up to a factor. So $W=W_G(g)+\sum_jA_j(g)\,c_j^2\sinh^2(h_j/c_j)$ on $M\times\R^m$, where $W_G$ is the function of Section \ref{sec:GHp}, with $T$ unchanged. (\ref{H}) is clear. If $|\nabla W|=o(w)$ and $W\ge-o(w)$ along a sequence, then the derivative with respect to $h_j$ gives $A_jc_j\sinh(2h_j/c_j)=o(w)$. Since $\sinh^2x\le\frac12|\sinh2x|$, every wave term is $o(w)$, and so are its derivatives with respect to $g$. So $w_G=(1-o(1))w$, $|\nabla W_G|=o(w_G)$ and $W_G\ge-o(w_G)$, which was excluded in Section \ref{sec:GHp}. An invariant flux of degree $q\ge2$ has the energy $e^{2(d-q)\bar\sigma}$ times a squared norm, $\bar\sigma=\sigma/d$, and curvature has $e^{2(d-1)\bar\sigma}$; so it is one of the terms $W_j$.\qed
+
+\emph{Corollary \ref{C9}.} (i) is Theorem \ref{T8} for $S^3=SO(4)/SO(3)$, (ii) for $(SU(2)/U(1))^3$ with $F=\sum f_k\,{\rm vol}_i\wedge{\rm vol}_j$, which is closed and co-closed for all radii and has a diagonal stress tensor. The tables: between two walls $\sum_ap_a=1$, $\sum_ap_a^2+|v|^2=1$ for Kasner exponents $p_a$ and velocities $v$ of the canonically normalised $h_j$. A wave on a factor with exponent $p_s$ is not hit if $|v_j|<c_j(1-p_s)$. In (i) $p_a=\frac13$, so $|v|^2=\frac23$, and the table is $|v_j|\le\frac23c_j$. It lies inside the ball if $\sum\frac49c_j^2<\frac23$. In (ii) the flux through the spheres $i,j$ gives the wall with covector $2x_k$, of norm $-\frac65$; two of them have the product $\frac45$, so the angles are $\arccos\frac23$. The table is $p_k\ge0$, $\sum p_k=\frac12$, with $2\sum p_k^2=\frac12<1$ at the vertices. With waves $2\sum p_k^2+|v|^2$, a convex function, is at most $\frac12+\sum c_j^2<1$ at the vertices.\qed
+
+\subsection{Two examples: proof of Propositions \ref{P10} and \ref{P11}}
+\emph{The texture.} Let the metric be $\sum e^{2x_i}\sigma_i^2$ with $d\sigma_1=-\sigma_2\wedge\sigma_3$ and cyclic, $x_i=\alpha-2l_i$, $\sum l_i=0$, and $X_i=e^{-4l_i}$, so $X_1X_2X_3=1$. Without matter $U=3e^{4\alpha}\bigl(\sum X_i^2-2\sum_{i<j}X_iX_j\bigr)$ in the units of \cite[Section 2.1]{C3}, and an energy density $\rho$ adds $12\rho e^{6\alpha}$. The map $g\mapsto gv$ to the sphere of radius $f$ has $|e_i\Phi|^2=\frac14f^2$ for the three left-invariant fields, so $\rho=\frac18f^2\sum e^{-2x_i}$. As $e^{4l_1}=X_2X_3$,
+\begin{equation}\label{tex}
+U=3e^{4\alpha}W,\qquad W=\sum_iX_i^2-(2-\nu)\sum_{i<j}X_iX_j,\qquad\nu=\tfrac12f^2 .
+\end{equation}
+The stress tensor is a multiple of the round metric, so the diagonal form is preserved. The point $v$ can only move with a momentum, which the momentum constraint for diagonal metrics sets to $0$.
+
+\emph{Static shapes.} With $S_X=\sum X_i$ and $m_X=2-\nu$ a critical point satisfies $2X_i^2-m_XX_i(S_X-X_i)=\theta$ for all $i$. This is a quadratic equation for $X_i$, so two of the $X_i$ agree. If $X_1=X_2\ne X_3$, the sum of the two roots gives $(2+m_X)(X_1+X_3)=m_XS_X$, that is, $(2-m_X)X_1=-2X_3$, which is impossible for $\nu\ge0$. So the round shape $X_i=1$ is the only one. Its level is $3(\nu-1)$. In $\beta\in\R^2$ with $\sum l_i^2=\frac32|\beta|^2$ one finds $W=3(\nu-1)+(24+12\nu)|\beta|^2+\dots$, a nondegenerate minimum.
+
+For $\nu>1$ Theorem \ref{T2} applies. For $\nu=1$ $W=\frac12\sum_{i<j}(X_i-X_j)^2$ is zero only at the round shape and tends to infinity with $|\beta|$, so Theorem \ref{T0} applies. For $\nu=0$ see \cite{C3}. Let $0<\nu<1$. Since $\sum X_i^2-2\sum X_iX_j\ge-4$ \cite[Section 2.1]{C3}, $W\ge\frac\nu2\sum X_i^2-4$. So (\ref{H}) holds with the constant $T=8$ and $W_1=W+8$, and $w$ is comparable with $1+\sum X_i^2$. On bounded sets (\ref{G}) holds, because the only critical point has the level $3(\nu-1)<0$. If $X_1\ge X_2\ge X_3$ and $X_1\to\infty$, then $X_3^2\le X_2X_3=1/X_1\to0$, and in the direction in which $\log X_1$, $\log X_2$, $\log X_3$ change at the rates $1,1,-2$ the derivative of $W$ is at least
+\[
+2(X_1^2+X_2^2-m_XX_1X_2)-4X_3^2\ge\nu(X_1^2+X_2^2)-o(1)\ge cw .
+\]
+So Theorem \ref{T1} applies. If the sphere is kept round, $\Th=p^2-3\cdot3(\nu-1)e^{4\alpha}$, which is $p^2$ for $f^2=2$.\qed
+
+\emph{Spheres and a fluid.} A fluid $p=w\rho$ adds a constant times $e^{(1-w)\sigma}$ to $U$, and $1-w=2(d-1)/d$. By (\ref{gram}) and $D_0=d$ the common axis is $\sum(d_j/d)w_j=\frac{2(d-1)}d\sigma$. So $U=e^{ka}(\mu'-T)$, $\mu'>0$ proportional to $\mu$ and $T=\sum b_je^{o_j\cdot y}$. For $r=1$ $T$ is a constant. For $r\ge2$ $T$ is strictly convex on $\R^{r-1}$, tends to infinity, and has a nondegenerate minimum, the only static shape: all Hessian eigenvalues of $W$ are negative there. We have shown (\ref{H}) in the proof of Theorem \ref{T6}, with $W_1=\mu'$. Outside a neighbourhood of the minimum $|\nabla T|\ge cT\ge c'w$. So Theorem \ref{T1} applies if $\mu'<\min T$ and Theorem \ref{T3} if $\mu'>\min T$.\qed
+
+\begin{remark}
+In the same way let $G/H$ be as in Theorem \ref{T7} with this fluid, so $W=\mu'-S$. A sequence along which (\ref{G}) fails is bounded, by Section \ref{sec:GHp}. So the static shapes at levels $\ge0$ are the invariant Einstein metrics of unit volume with $S\le\mu'$. If they are nondegenerate and $\mu'$ is not one of the values of $S$, Corollary \ref{C4} says: there is exactly one extension if and only if none of them is a local maximum of $S$ on invariant metrics of unit volume. (Sections \ref{sec:near}--\ref{sec:unc} are local and hold for curved $M$ in normal coordinates.)
+\end{remark}
+
+\section{What is open}\label{sec:open}
+Table \ref{tab} compares Conjecture \ref{conj} with the decided cases.
+\begin{table}[ht]\centering\small\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|l|c|l|}\hline
+Model, scalar clock, $\Lambda=0$ & Classical universes & Extensions & Source\\\hline
+flat space; Bianchi II, VI$_0$, VII$_0$ & no turning point, all clock times & one & \cite{C1}\\
+Bianchi VIII & open set escapes & infinite & \cite{C1}\\
+Bianchi IX & all recollapse & one & \cite{C3}\\
+products with a sphere; $G/H$ as in Theorem \ref{T7} & all recollapse & one & here\\
+products without a sphere, not flat & all escape & infinite$^*$ & here\\
+$S^3$ with a texture, $f^2<2$ & all recollapse & one & here\\
+$S^3$ with a texture, $f^2\ge2$ & open set escapes & infinite & here\\
+two or more spheres and the fluid, $\mu>\mu_c$ & almost all recollapse & one & here\\\hline
+\end{tabular}
+\caption{``Escape'' means infinite volume at a finite value of the clock. $^*$ $(1,1)$ for a single hyperbolic factor. Statements about recollapse are for $p_\varphi\ne0$.}\label{tab}
+\end{table}
+
+\noindent The following cases are not decided by our methods and could refute the conjecture.
+\begin{enumerate}\itemsep1pt
+\item[(1)] \emph{Degenerate static shapes at a positive level}, such as $W=c-y^4+\dots$. The classical instability is only a power law. The conjecture predicts one extension.
+\item[(2)] \emph{Static shapes at level zero} that are not minima, such as $\mu=\mu_c$ in Proposition \ref{P11}.
+\item[(3)] \emph{Shapes that become static at infinity.} An example is Bianchi IX with the fluid $p=-\frac13\rho$, where $U=e^{4\alpha}(W_{\rm IX}+\mu)$ and $\min W_{\rm IX}=-3$. For $\mu\ge3$ both indices are infinite by Theorems \ref{T2} and \ref{T0}. For $\mu>4$ this is known \cite{C3}. For $0<\mu<3$ no finite shape is static at a level $\ge0$, but $W\to\mu$ in the channels, where the universe turns around very late. This case is open.
+\item[(4)] \emph{The borderline on the light cone} in Theorem \ref{T5}, $\inf W_1=\kappa$, $D=k$.
+\item[(5)] \emph{Negative walls that are lightlike}, outside the types that \cite{C3} covers: all compact homogeneous spaces that are not flat. In view of \cite{Bo} one expects one extension.
+\end{enumerate}
+With infinitely many variables, that is, for inhomogeneous universes without a cut-off, nothing is proved here.
+
+\section*{Program and assistance}
+The proofs are by hand and do not use a computer. The program \texttt{programs/checks.py} at \url{https://github.com/arhancanli/quantavane-when-is-quantum-cosmology-unique} (Python without packages, about ten seconds) checks (\ref{gram}), (\ref{LL}), (\ref{ends}) and the trace and determinant behind (\ref{ev}) with exact fractions. At sampled points and orbits it tests (\ref{mot}), (\ref{lm}), the sign of (\ref{F}), Theorem \ref{T5} for the classical motion, the law for the turning point near an unstable shape, and (\ref{G}) for (\ref{tex}) and for $SU(3)/T^2$. These are tests and not proofs. As an illustration it computes for the linear motion near an unstable shape ($k=2$, $W(y_i)=0.49$) how the logarithm of the width of the narrowest packet of log-volume $a_1$ changes at $ma_1$ with $a_1$. The prediction $(m-1)\lambda_1^+-k/4$ was written down before the run. For $s_1=-0.8$ and $m=2,\,2.5,\,3,\,4,\,6$ prediction and result agree to four digits: $0.0326$, $0.2989$, $0.5653$, $1.0979$, $2.1632$. For $s_1=-0.3$ they are $-0.2543$, $-0.1314$, $-0.0085$, $0.2372$, $0.7287$; where the number is negative, the packet is still there if $a_1$ is large. An earlier version of three tests used fixed thresholds that did not fit these laws, and failed; the statements were not changed. The program contains controls, statements that are false or outside the theorems and must be rejected. The operator parts of the proofs are not checked by a program.
+
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the program, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
+\bibitem{BGT} J.~D.~Barrow, G.~J.~Galloway, F.~J.~Tipler, The closed-universe recollapse conjecture, Mon.\ Not.\ R.\ Astron.\ Soc.\ 223 (1986) 835--844.
+\bibitem{BK} V.~A.~Belinskii, I.~M.~Khalatnikov, Effect of scalar and vector fields on the nature of the cosmological singularity, Sov.\ Phys.\ JETP 36 (1973) 591--597.
+\bibitem{Bes} A.~L.~Besse, Einstein Manifolds, Springer 1987.
+\bibitem{Bo} C.~B\"ohm, On the long time behavior of homogeneous Ricci flows, Comment.\ Math.\ Helv.\ 90 (2015) 543--571.
+\bibitem{BL} C.~B\"ohm, R.~A.~Lafuente, Immortal homogeneous Ricci flows, Invent.\ Math.\ 212 (2018) 461--529, arXiv:1701.00628.
+\bibitem{BWZ} C.~B\"ohm, M.~Wang, W.~Ziller, A variational approach for compact homogeneous Einstein manifolds, Geom.\ Funct.\ Anal.\ 14 (2004) 681--733.
+\bibitem{CH} S.~Calogero, J.~M.~Heinzle, On closed cosmological models that satisfy the strong energy condition but do not recollapse, Phys.\ Rev.\ D 81 (2010) 023520, arXiv:1002.1913.
+\bibitem{C1} A.~Canli, When does a homogeneous quantum universe have exactly one evolution?, preprint, version 1.1, 2026, \url{https://github.com/arhancanli/quantavane-unique-quantum-cosmology}.
+\bibitem{C2} A.~Canli, Classical and quantum completeness on closed manifolds: neither implies the other, preprint, version 2.0, 2026, \url{https://github.com/arhancanli/quantavane-classical-quantum-completeness}.
+\bibitem{C3} A.~Canli, The quantum mixmaster universe has exactly one evolution with a scalar field as clock, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-quantum-mixmaster}.
+\bibitem{C5} A.~Canli, Which quantum cosmological billiards have exactly one evolution?, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-quantum-billiards-evolution}.
+\bibitem{C6} A.~Canli, One quantum evolution for inhomogeneous universes: Gowdy models, gravitational waves, and where it fails, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-inhomogeneous-quantum-evolution}.
+\bibitem{CL} Y.~Colin de Verdi\`ere, C.~Le Bihan, On essential-selfadjointness of differential operators on closed manifolds, Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) 31 (2022) 1287--1302, arXiv:2004.06937.
+\bibitem{DHN} T.~Damour, M.~Henneaux, H.~Nicolai, Cosmological billiards, Class.\ Quantum Grav.\ 20 (2003) R145, arXiv:hep-th/0212256.
+\bibitem{Da} R.~L.~Davis, Texture: a cosmological topological defect, Phys.\ Rev.\ D 35 (1987) 3705; Cosmic texture and the microwave background, Phys.\ Rev.\ D 36 (1987) 997.
+\bibitem{FM} A.~E.~Fischer, V.~Moncrief, Hamiltonian reduction, the Einstein flow, and collapse of 3-manifolds, Nucl.\ Phys.\ B Proc.\ Suppl.\ 88 (2000) 83.
+\bibitem{GM} S.~Gielen, L.~Men\'endez-Pidal, Unitarity, clock dependence and quantum recollapse in quantum cosmology, Class.\ Quantum Grav.\ 39 (2022) 075011, arXiv:2109.02660.
+\bibitem{HaS} S.~Hacyan, A.~Sarmiento, Texture and inflation in a closed universe, Phys.\ Rev.\ D 48 (1993) 943.
+\bibitem{HMV1} A.~Hassell, R.~Melrose, A.~Vasy, Spectral and scattering theory for symbolic potentials of order zero, Adv.\ Math.\ 181 (2004) 1--87.
+\bibitem{HMV2} A.~Hassell, R.~Melrose, A.~Vasy, Microlocal propagation near radial points and scattering for symbolic potentials of order zero, Anal.\ PDE 1 (2008) 127--196, arXiv:math/0502398.
+\bibitem{HRU} J.~M.~Heinzle, N.~R\"ohr, C.~Uggla, Matter and dynamics in closed cosmologies, Phys.\ Rev.\ D 71 (2005) 083506, arXiv:gr-qc/0406072.
+\bibitem{HeS} I.~Herbst, E.~Skibsted, Absence of quantum states corresponding to unstable classical channels, Ann.\ Henri Poincar\'e 9 (2008) 509--552, arXiv:0710.0594.
+\bibitem{Ho} L.~H\"ormander, The Analysis of Linear Partial Differential Operators III, Springer 1985.
+\bibitem{LW} X.-F.~Lin, R.~M.~Wald, Proof of the closed-universe-recollapse conjecture for diagonal Bianchi type-IX cosmologies, Phys.\ Rev.\ D 40 (1989) 3280; for general Bianchi type-IX cosmologies, Phys.\ Rev.\ D 41 (1990) 2444.
+\bibitem{Pa} R.~S.~Palais, The principle of symmetric criticality, Commun.\ Math.\ Phys.\ 69 (1979) 19--30.
+\bibitem{PB} S.~Pal, N.~Banerjee, Anisotropic models are unitary: a rejuvenation of standard quantum cosmology, J.\ Math.\ Phys.\ 57 (2016) 122502, arXiv:1601.00460.
+\bibitem{PA} T.~Paw{\l}owski, A.~Ashtekar, Positive cosmological constant in loop quantum cosmology, Phys.\ Rev.\ D 85 (2012) 064001, arXiv:1112.0360.
+\bibitem{RR} J.~Rauch, M.~Reed, Two examples illustrating the differences between classical and quantum mechanics, Commun.\ Math.\ Phys.\ 29 (1973) 105--111.
+\bibitem{RS} M.~Reed, B.~Simon, Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness, Academic Press 1975.
+\bibitem{Sh} M.~Shubin, Classical and quantum completeness for the Schr\"odinger operators on non-compact manifolds, in: Geometric aspects of partial differential equations, Contemp.\ Math.\ 242 (1999) 257--269.
+\bibitem{Ta} K.~Taira, Equivalence of classical and quantum completeness for real principal type operators on the circle, Trans.\ Amer.\ Math.\ Soc.\ 379 (2026) 4809--4841, arXiv:2004.07547.
+\bibitem{WZ} M.~Wang, W.~Ziller, Existence and non-existence of homogeneous Einstein metrics, Invent.\ Math.\ 84 (1986) 177--194.
+\end{thebibliography}
+\end{document}
