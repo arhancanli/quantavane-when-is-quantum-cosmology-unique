@@ -1,6 +1,8 @@
 # Static shapes decide when a homogeneous quantum universe has one evolution
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, 30 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, 31 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+
+**Correction (version 1.1).** Conjecture 5 of version 1.0 is false as printed; a counterexample is given in the last section of the paper. The conjecture now has one more hypothesis. The theorems do not use it and are unchanged.
 
 ## The question
 A homogeneous universe is described by the logarithm a of its volume and by the shape y of space. With a massless scalar field φ as clock its quantum constraint is
@@ -17,7 +19,7 @@ W is a difference of a nonnegative and a positive function with bounds on their 
 1. **No static shape at a level ≥ 0, uniformly:** exactly one extension, and every classical universe with p_φ ≠ 0 recollapses.
 2. **A well of W at a positive level:** both deficiency indices are infinite (with at least one shape variable).
 3. **Unstable static shapes do no harm.** If all static shapes at levels ≥ 0 are at positive levels, nondegenerate, finite in number, and none is a local minimum, and if W does not become static at infinity (assumption (1.3) of the paper away from these shapes), there is exactly one extension.
-4. So in this nondegenerate class there is exactly one extension **if and only if almost every classical universe exists for all clock times**. For all finite sums of exponentials this is a **conjecture**. (For arbitrary potentials the classical and the quantum question can have different answers.)
+4. So in this nondegenerate class there is exactly one extension **if and only if almost every classical universe exists for all clock times**. For finite sums of exponentials that all grow at the same rate along one direction this is a **conjecture**. Without that condition it is false: for U = e^{2x+y} + e^{2x−y} − 2e^{2x} − e^x there is exactly one extension, although an open set of classical universes ends after a finite clock time. The zero-point energy of a narrow valley of U removes the slope that the classical universe slides down.
 5. **W = Σ cᵢ e^{wᵢ·y} − κ, cᵢ > 0:** one extension if inf Σ < κ, infinite indices if inf Σ > κ (at least one shape variable). For inf Σ = κ let D be the distance from 0 to the convex hull of the nonzero wᵢ: infinite indices if D < k, one extension if D > k. **The borderline D = k is open.**
 6. **Products** of round spheres, compact hyperbolic spaces and a flat torus, one radius each, in every dimension: exactly one extension if and only if there is a sphere or space is flat.
 7. **Compact homogeneous spaces G/H** (G compact) whose isotropy algebra fixes no direction, with all invariant metrics, invariant fluxes and finitely many exact nonlinear sigma-model waves with hyperbolic targets: exactly one extension.
@@ -28,6 +30,7 @@ W is a difference of a nonnegative and a positive function with bounds on their 
 - No quantum states follow unstable classical channels: **Ira Herbst** and **Erik Skibsted** ([arXiv:0710.0594](https://arxiv.org/abs/0710.0594)), for Schrödinger operators with potentials of degree zero and related Hamiltonians; related work by **Andrew Hassell**, **Richard Melrose** and **András Vasy**. Result 3 rests on the same mechanism, in another setting and with another proof.
 - The scalar curvature functional on homogeneous metrics: **Christoph Böhm**, **McKenzie Wang** and **Wolfgang Ziller**. Homogeneous Ricci flows die in finite time on compact homogeneous spaces other than tori: **Christoph Böhm**.
 - Classical and quantum completeness are different properties in general: **Jeffrey Rauch** and **Michael Reed** (1973).
+- Zero-point energy that closes a narrow valley: **Barry Simon** (1983), **Martin Lüscher** (1983), **Bernard de Wit**, **Martin Lüscher** and **Hermann Nicolai** (1989).
 - Several extensions for the flat isotropic universe with a positive cosmological constant: **Tomasz Pawłowski** and **Abhay Ashtekar**.
 - Earlier parts of this work: [one evolution for Bianchi models](https://github.com/arhancanli/quantavane-unique-quantum-cosmology), [the mixmaster universe](https://github.com/arhancanli/quantavane-quantum-mixmaster), [billiards with walls of both signs](https://github.com/arhancanli/quantavane-quantum-billiards-evolution), [inhomogeneous models](https://github.com/arhancanli/quantavane-inhomogeneous-quantum-evolution).
 
